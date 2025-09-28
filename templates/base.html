@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}KhetSaathi — Agriculture Intelligence{% endblock %}</title>
+  <meta name="description" content="AI-powered agriculture platform for crop recommendations, weather insights, market analytics, suppliers, and workforce.">
+  <meta name="theme-color" content="#2b7a78">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <!-- Language Switcher Styles -->
+  <style>
+    /* Custom Language Switcher - Completely Native Look */
+    .custom-language-switcher {
+      position: relative;
+      display: inline-block;
+      margin-right: 20px;
+    }
+
+    .language-selector {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      color: #4a5568;
+      font-weight: 500;
+      min-width: 120px;
+      user-select: none;
+    }
+
+    .language-selector:hover {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .language-icon {
+      margin-right: 6px;
+      font-size: 1rem;
+    }
+
+    .language-text {
+      flex: 1;
+      text-align: left;
+    }
+
+    .language-arrow {
+      margin-left: 8px;
+      font-size: 0.8rem;
+      transition: transform 0.2s ease;
+    }
+
+    .language-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .language-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .language-option {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      border-bottom: 1px solid #f7fafc;
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    .language-option:last-child {
+      border-bottom: none;
+    }
+
+    .language-option:hover {
+      background-color: #f7fafc;
+    }
+
+    .language-option.active {
+      background-color: #667eea;
+      color: white;
+    }
+
+    .language-option .flag {
+      margin-right: 8px;
+      font-size: 1rem;
+    }
+
+    .custom-language-switcher.open .language-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* COMPLETELY HIDE GOOGLE TRANSLATE ELEMENTS */
+    #google_translate_element,
+    .goog-te-gadget,
+    .goog-te-combo,
+    .goog-te-banner-frame,
+    .goog-te-menu-frame,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    .goog-te-ftab,
+    .skiptranslate {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      position: absolute !important;
+      top: -9999px !important;
+      left: -9999px !important;
+      width: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* Force body positioning */
+    body {
+      top: 0 !important;
+      position: static !important;
+    }
+
+    /* Header layout fixes */
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .custom-language-switcher {
+        margin-right: 10px;
+      }
+      
+      .language-selector {
+        min-width: 100px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+      
+      .language-text {
+        display: none; /* Hide text on mobile, show only flag */
+      }
+    }
+  </style>
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="KhetSaathi Home">
+        <div class="logo">KS</div>
+        <div class="brand-stack">
+          <span class="brand-name">KhetSaathi</span>
+          <span class="brand-tagline">Agriculture Intelligence</span>
+        </div>
+      </a>
+      
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Main">
+        <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+        <a href="{{ url_for('recommend_page') }}" class="nav-link">Recommend</a>
+        <a href="{{ url_for('weather_page') }}" class="nav-link">Weather</a>
+        <a href="{{ url_for('mandi_page') }}" class="nav-link">Mandi</a>
+        <a href="{{ url_for('suppliers_page') }}" class="nav-link">Suppliers</a>
+        <a href="{{ url_for('labour_page') }}" class="nav-link">Labour</a>
+        <a href="{{ url_for('feedback_page') }}" class="nav-link">Feedback</a>
+      </nav>
+      
+      <div class="header-right">
+        <!-- Language Switcher -->
+        <div class="custom-language-switcher">
+          <div class="language-selector" onclick="toggleLanguageDropdown()">
+            <span class="language-icon">🌐</span>
+            <span class="language-text" id="currentLanguage">English</span>
+            <span class="language-arrow">▼</span>
+          </div>
+          
+          <div class="language-dropdown" id="languageDropdown">
+            <div class="language-option active" onclick="changeLanguage('en', 'English', '🇬🇧')">
+              <span class="flag">🇬🇧</span>
+              <span>English</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('hi', 'हिंदी', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>हिंदी</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('or', 'ଓଡ଼ିଆ', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>ଓଡ଼ିଆ</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('bn', 'বাংলা', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>বাংলা</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('te', 'తెలుగు', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>తెలుగు</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('ta', 'தமிழ்', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>தமிழ்</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('gu', 'ગુજરાતી', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>ગુજરાતી</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('pa', 'ਪੰਜਾਬੀ', '🇮🇳')">
+              <span class="flag">🇮🇳</span>
+              <span>ਪੰਜਾਬੀ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth Navigation -->
+        <div class="auth-nav">
+          <a href="/login" class="auth-btn auth-btn-login">
+            <span class="auth-icon">👤</span>
+            <span class="auth-text">Login</span>
+          </a>
+          <a href="/signup" class="auth-btn auth-btn-signup">
+            <span class="auth-icon">✨</span>
+            <span class="auth-text">Sign Up</span>
+          </a>
+        </div>
+        
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">KS</div>
+          <div>
+            <strong>KhetSaathi</strong>
+            <p class="footer-desc">Enterprise-grade agriculture intelligence for smart decisions.</p>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="{{ url_for('recommend_page') }}">Crop Intelligence</a>
+          <a href="{{ url_for('weather_page') }}">Weather Analytics</a>
+          <a href="{{ url_for('mandi_page') }}">Market Prices</a>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Operations</h4>
+          <a href="{{ url_for('suppliers_page') }}">Suppliers</a>
+          <a href="{{ url_for('labour_page') }}">Workforce</a>
+          <a href="#">Reports</a>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2025 KhetSaathi. Built for Smart India Hackathon.</p>
+        <div class="footer-badges">
+          <span class="chip">AI-first</span>
+          <span class="chip">Secure</span>
+          <span class="chip">Responsive</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+<!-- Google Translate Script -->
+  <script type="text/javascript">
+    // Custom Language Switcher Functions
+    let isDropdownOpen = false;
+    let googleTranslateReady = false;
+
+    function toggleLanguageDropdown() {
+      const dropdown = document.getElementById('languageDropdown');
+      const switcher = document.querySelector('.custom-language-switcher');
+      
+      isDropdownOpen = !isDropdownOpen;
+      
+      if (isDropdownOpen) {
+        dropdown.classList.add('open');
+        switcher.classList.add('open');
+      } else {
+        dropdown.classList.remove('open');
+        switcher.classList.remove('open');
+      }
+    }
+
+    function changeLanguage(langCode, langName, flag) {
+      // Update the display immediately for better UX
+      const currentLang = document.getElementById('currentLanguage');
+      const langIcon = document.querySelector('.language-icon');
+      
+      currentLang.textContent = langName;
+      langIcon.textContent = flag;
+      
+      // Update active state
+      document.querySelectorAll('.language-option').forEach(option => {
+        option.classList.remove('active');
+      });
+      event.target.closest('.language-option').classList.add('active');
+      
+      // Close dropdown
+      toggleLanguageDropdown();
+      
+      // Store preference first
+      localStorage.setItem('selectedLanguage', JSON.stringify({
+        code: langCode,
+        name: langName,
+        flag: flag
+      }));
+      
+      // Trigger translation
+      triggerTranslation(langCode);
+    }
+
+    function triggerTranslation(langCode) {
+      if (langCode === 'en') {
+        // Remove translation for English
+        const currentUrl = window.location.href;
+        const baseUrl = currentUrl.split('#')[0].split('?')[0];
+        if (currentUrl !== baseUrl) {
+          window.location.href = baseUrl;
+          return;
+        }
+      } else {
+        // Apply translation using hash method
+        const translateHash = '#googtrans(en|' + langCode + ')';
+        if (window.location.hash !== translateHash) {
+          window.location.hash = translateHash;
+          // Small delay then reload to ensure translation applies
+          setTimeout(() => {
+            window.location.reload();
+          }, 100);
+        }
+      }
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const switcher = document.querySelector('.custom-language-switcher');
+      if (switcher && !switcher.contains(event.target) && isDropdownOpen) {
+        toggleLanguageDropdown();
+      }
+    });
+
+    // Load saved language preference
+    document.addEventListener('DOMContentLoaded', function() {
+      // Hide any Google elements that might appear
+      setTimeout(hideAllGoogleElements, 500);
+      
+      const savedLang = localStorage.getItem('selectedLanguage');
+      if (savedLang) {
+        const lang = JSON.parse(savedLang);
+        const currentLangEl = document.getElementById('currentLanguage');
+        const langIconEl = document.querySelector('.language-icon');
+        
+        if (currentLangEl) currentLangEl.textContent = lang.name;
+        if (langIconEl) langIconEl.textContent = lang.flag;
+        
+        // Set active state
+        document.querySelectorAll('.language-option').forEach(option => {
+          option.classList.remove('active');
+          const optionText = option.textContent.trim();
+          if (optionText.includes(lang.name)) {
+            option.classList.add('active');
+          }
+        });
+      }
+    });
+
+    // Function to completely hide Google elements
+    function hideAllGoogleElements() {
+      const googleSelectors = [
+        '#google_translate_element',
+        '.goog-te-gadget',
+        '.goog-te-combo',
+        '.goog-te-banner-frame',
+        '.goog-te-menu-frame',
+        '#goog-gt-tt',
+        '.goog-te-balloon-frame',
+        '.goog-te-ftab',
+        '.skiptranslate',
+        '.goog-te-spinner-pos',
+        '.goog-te-menu2',
+        '.goog-te-menu-value'
+      ];
+      
+      googleSelectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+          el.style.display = 'none !important';
+          el.style.visibility = 'hidden !important';
+          el.style.opacity = '0 !important';
+          el.style.position = 'absolute !important';
+          el.style.top = '-9999px !important';
+          el.style.left = '-9999px !important';
+          el.style.width = '0 !important';
+          el.style.height = '0 !important';
+          el.remove(); // Completely remove from DOM
+        });
+      });
+      
+      // Reset body position
+      document.body.style.top = '0 !important';
+      document.body.style.position = 'static !important';
+    }
+
+    // Initialize Google Translate (hidden)
+    function googleTranslateElementInit() {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'hi,or,en,bn,te,ta,gu,kn,ml,pa',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          multilanguagePage: true,
+          autoDisplay: false
+        }, 'google_translate_element');
+        
+        googleTranslateReady = true;
+        
+        // Aggressively hide Google elements
+        setTimeout(hideAllGoogleElements, 100);
+        setTimeout(hideAllGoogleElements, 500);
+        setTimeout(hideAllGoogleElements, 1000);
+      } catch (e) {
+        console.log('Google Translate initialization handled');
+      }
+    }
+
+    // Load Google Translate script
+    if (!window.googleTranslateLoaded) {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      script.onerror = function() {
+        console.log('Google Translate script error handled');
+      };
+      document.head.appendChild(script);
+      window.googleTranslateLoaded = true;
+    }
+
+    // Continuously monitor and hide Google elements
+    setInterval(hideAllGoogleElements, 1000);
+  </script>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,549 @@
+{% extends "base.html" %}
+
+{% block title %}Sthaniya Vikreta — Smart Supplier Network | KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Page-specific supplier enhancements */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Supplier Hero Section -->
+<section class="supplier-hero">
+  <div class="supplier-hero-bg">
+    <div class="supplier-gradient"></div>
+    <div class="supplier-animation">
+      <div class="network-nodes">
+        <div class="node node-1"></div>
+        <div class="node node-2"></div>
+        <div class="node node-3"></div>
+        <div class="node node-4"></div>
+      </div>
+      <div class="network-connections">
+        <div class="connection con-1"></div>
+        <div class="connection con-2"></div>
+        <div class="connection con-3"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="supplier-hero-container">
+    <div class="supplier-hero-content">
+      <div class="page-breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span>→</span>
+        <span>Supplier Network</span>
+      </div>
+      
+      <h1 class="supplier-title">
+        <span class="supplier-title-main">Sthaniya Vikreta</span>
+        <span class="supplier-title-sub">Smart Supplier Network</span>
+      </h1>
+      
+      <p class="supplier-description">
+        Connect with verified local suppliers for seeds, fertilizers, machinery, and agricultural inputs. 
+        Quality-assured products with competitive pricing and reliable delivery.
+      </p>
+      
+      <div class="supplier-features">
+        <div class="supplier-feature">
+          <span class="feature-icon">✅</span>
+          <div class="feature-text">
+            <div class="feature-title">Verified Suppliers</div>
+            <div class="feature-desc">Quality guaranteed</div>
+          </div>
+        </div>
+        <div class="supplier-feature">
+          <span class="feature-icon">🚚</span>
+          <div class="feature-text">
+            <div class="feature-title">Fast Delivery</div>
+            <div class="feature-desc">Direct to farm</div>
+          </div>
+        </div>
+        <div class="supplier-feature">
+          <span class="feature-icon">💰</span>
+          <div class="feature-text">
+            <div class="feature-title">Best Prices</div>
+            <div class="feature-desc">Competitive rates</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Supplier Dashboard Section -->
+<section class="supplier-dashboard">
+  <div class="dashboard-container">
+    
+    <!-- Supplier Stats Widget -->
+    <div class="supplier-stats">
+      <div class="stats-header">
+        <h3>Supplier Network</h3>
+        <div class="stats-time" id="network-status">Network Status: Active</div>
+      </div>
+      
+      <div class="stats-overview">
+        <div class="stat-item verified">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <div class="stat-number" id="verified-count">2,845</div>
+            <div class="stat-label">Verified Suppliers</div>
+          </div>
+        </div>
+        <div class="stat-item categories">
+          <div class="stat-icon">📦</div>
+          <div class="stat-content">
+            <div class="stat-number" id="categories-count">12</div>
+            <div class="stat-label">Product Categories</div>
+          </div>
+        </div>
+        <div class="stat-item active">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-content">
+            <div class="stat-number" id="active-count">1,256</div>
+            <div class="stat-label">Active Today</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="popular-categories">
+        <h4>🏆 Popular Categories</h4>
+        <div class="categories-list">
+          <div class="category-item">
+            <span class="category-name">Seeds & Seedlings</span>
+            <span class="category-count">485 suppliers</span>
+          </div>
+          <div class="category-item">
+            <span class="category-name">Fertilizers & Nutrients</span>
+            <span class="category-count">392 suppliers</span>
+          </div>
+          <div class="category-item">
+            <span class="category-name">Farm Machinery</span>
+            <span class="category-count">178 suppliers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Supplier Search Form -->
+    <div class="supplier-search-section">
+      <div class="search-header">
+        <h2>Find Suppliers</h2>
+        <p>Search for verified suppliers based on your agricultural needs</p>
+      </div>
+      
+      <div class="search-form">
+        <div class="search-main">
+          <div class="search-group">
+            <label class="supplier-label" for="supplier-type">
+              <span class="label-icon">🏪</span>
+              <span class="label-text">Product Category</span>
+            </label>
+            <select class="supplier-input" id="supplier-type">
+              <option value="">Select Category</option>
+              <option value="Seeds">🌱 Seeds & Seedlings</option>
+              <option value="Fertilizers">🧪 Fertilizers & Nutrients</option>
+              <option value="Pesticides">🛡️ Pesticides & Protection</option>
+              <option value="Machinery">🚜 Farm Machinery</option>
+              <option value="Tools">🔧 Tools & Equipment</option>
+              <option value="Irrigation">💧 Irrigation Systems</option>
+              <option value="Organic">🌿 Organic Inputs</option>
+              <option value="Storage">📦 Storage Solutions</option>
+            </select>
+          </div>
+          
+          <div class="search-group">
+            <label class="supplier-label" for="location">
+              <span class="label-icon">📍</span>
+              <span class="label-text">Your Location</span>
+            </label>
+            <input class="supplier-input" id="location" placeholder="Enter city or district" />
+          </div>
+        </div>
+        
+        <div class="search-filters">
+          <label class="supplier-label">
+            <span class="label-icon">⚙️</span>
+            <span class="label-text">Filters</span>
+          </label>
+          <div class="filter-options">
+            <label class="filter-checkbox">
+              <input type="checkbox" id="verified-only" checked>
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Verified Only</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="fast-delivery">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Fast Delivery</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="bulk-orders">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Bulk Orders</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="search-actions">
+          <button class="supplier-btn-primary" id="find-suppliers">
+            <span class="btn-icon">🔍</span>
+            <span class="btn-text">Find Suppliers</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="supplier-btn-secondary" id="advanced-search">
+            <span class="btn-icon">⚙️</span>
+            <span class="btn-text">Advanced Search</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Supplier Results Section -->
+<section class="supplier-results" id="supplier-results">
+  <div class="results-container">
+    <div class="results-header">
+      <h2>Verified Suppliers</h2>
+      <div class="results-sort">
+        <label for="sort-by">Sort by:</label>
+        <select id="sort-by" class="sort-select">
+          <option value="rating">Highest Rating</option>
+          <option value="distance">Nearest First</option>
+          <option value="price">Best Price</option>
+          <option value="reviews">Most Reviews</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Supplier Cards Grid -->
+    <div id="supplier-grid" class="supplier-grid"></div>
+    
+    <!-- Loading State -->
+    <div class="supplier-loading" id="supplier-loading" style="display: none;">
+      <div class="loading-supplier-animation">
+        <div class="supplier-spinner"></div>
+        <div class="loading-network">
+          <div class="loading-node"></div>
+          <div class="loading-node"></div>
+          <div class="loading-node"></div>
+        </div>
+        <div class="loading-text">
+          <div class="loading-title">Finding Suppliers</div>
+          <div class="loading-subtitle">Connecting with verified partners...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Supplier Benefits Section -->
+<section class="supplier-benefits">
+  <div class="benefits-container">
+    <div class="benefits-header">
+      <h2>Why Choose Our Supplier Network?</h2>
+    </div>
+    
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <h3>Quality Assurance</h3>
+        <p>All suppliers undergo rigorous verification including product quality checks and business credentials</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>Direct Connect</h3>
+        <p>Connect directly with suppliers, negotiate prices, and build long-term business relationships</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h3>Transparent Pricing</h3>
+        <p>Compare prices across suppliers and get the best deals with transparent pricing information</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h3>Local Focus</h3>
+        <p>Find suppliers in your area to reduce delivery time and transportation costs</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced supplier page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const supplierTypeSelect = document.getElementById("supplier-type");
+  const locationInput = document.getElementById("location");
+  const supplierGrid = document.getElementById("supplier-grid");
+  const supplierLoading = document.getElementById("supplier-loading");
+  const supplierResults = document.getElementById("supplier-results");
+  const sortSelect = document.getElementById("sort-by");
+  
+  let currentSupplierData = [];
+  
+  // Sample supplier data
+  const sampleSuppliers = {
+    "Seeds": [
+      { name: "Green Valley Seeds Co.", type: "Seeds", rating: 4.8, reviews: 245, distance: 12, city: "Pune", phone: "+91-9876543210", verified: true, fastDelivery: true, bulkOrders: true, specialties: ["Hybrid Seeds", "Organic Varieties"], priceRange: "₹150-500/kg" },
+      { name: "Farmers Choice Nursery", type: "Seeds", rating: 4.6, reviews: 189, distance: 25, city: "Mumbai", phone: "+91-9876543211", verified: true, fastDelivery: false, bulkOrders: true, specialties: ["Vegetable Seeds", "Flower Plants"], priceRange: "₹200-800/kg" },
+      { name: "Agro Seeds Limited", type: "Seeds", rating: 4.7, reviews: 312, distance: 45, city: "Nashik", phone: "+91-9876543212", verified: true, fastDelivery: true, bulkOrders: true, specialties: ["Crop Seeds", "Medicinal Plants"], priceRange: "₹180-600/kg" }
+    ],
+    "Fertilizers": [
+      { name: "NutriGrow Fertilizers", type: "Fertilizers", rating: 4.9, reviews: 378, distance: 8, city: "Pune", phone: "+91-9876543213", verified: true, fastDelivery: true, bulkOrders: true, specialties: ["NPK Blends", "Micronutrients"], priceRange: "₹800-1200/bag" },
+      { name: "Soil Health Solutions", type: "Fertilizers", rating: 4.5, reviews: 156, distance: 32, city: "Aurangabad", phone: "+91-9876543214", verified: true, fastDelivery: false, bulkOrders: true, specialties: ["Organic Compost", "Biofertilizers"], priceRange: "₹600-1000/bag" }
+    ],
+    "Machinery": [
+      { name: "Modern Farm Equipment", type: "Machinery", rating: 4.7, reviews: 98, distance: 18, city: "Pune", phone: "+91-9876543215", verified: true, fastDelivery: false, bulkOrders: false, specialties: ["Tractors", "Harvesters"], priceRange: "₹5L-25L/unit" },
+      { name: "AgriTech Machinery", type: "Machinery", rating: 4.6, reviews: 142, distance: 55, city: "Kolhapur", phone: "+91-9876543216", verified: true, fastDelivery: false, bulkOrders: false, specialties: ["Irrigation Equipment", "Processing Machines"], priceRange: "₹50K-10L/unit" }
+    ]
+  };
+  
+  // Sort functionality
+  sortSelect.addEventListener('change', function() {
+    if (currentSupplierData.length > 0) {
+      sortSuppliers(this.value);
+    }
+  });
+  
+  function sortSuppliers(sortType) {
+    let sortedData = [...currentSupplierData];
+    
+    switch(sortType) {
+      case 'rating':
+        sortedData.sort((a, b) => b.rating - a.rating);
+        break;
+      case 'distance':
+        sortedData.sort((a, b) => a.distance - b.distance);
+        break;
+      case 'reviews':
+        sortedData.sort((a, b) => b.reviews - a.reviews);
+        break;
+      case 'price':
+        // For demo, randomize since we don't have exact prices
+        sortedData.sort(() => Math.random() - 0.5);
+        break;
+    }
+    
+    renderSupplierCards(sortedData);
+  }
+  
+  // Main search functionality
+  document.getElementById("find-suppliers").addEventListener("click", async () => {
+    const supplierType = supplierTypeSelect.value;
+    const location = locationInput.value.trim();
+    
+    if (!supplierType) {
+      alert('Please select a product category');
+      supplierTypeSelect.focus();
+      return;
+    }
+    
+    // Show loading state
+    supplierLoading.style.display = 'block';
+    supplierGrid.innerHTML = '';
+    supplierResults.style.display = 'block';
+    
+    // Scroll to results
+    supplierResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 2500));
+    
+    try {
+      // Apply filters
+      const verifiedOnly = document.getElementById('verified-only').checked;
+      const fastDelivery = document.getElementById('fast-delivery').checked;
+      const bulkOrders = document.getElementById('bulk-orders').checked;
+      
+      const supplierData = generateSupplierData(supplierType, location, {
+        verifiedOnly, fastDelivery, bulkOrders
+      });
+      
+      currentSupplierData = supplierData;
+      
+      supplierLoading.style.display = 'none';
+      renderSupplierCards(supplierData);
+      
+      // Animate cards in
+      setTimeout(() => {
+        document.querySelectorAll('.supplier-card').forEach((card, index) => {
+          setTimeout(() => {
+            card.classList.add('animate-in');
+          }, index * 120);
+        });
+      }, 100);
+      
+    } catch (error) {
+      supplierLoading.style.display = 'none';
+      supplierGrid.innerHTML = "<div class='supplier-error'>Failed to load suppliers. Please try again.</div>";
+    }
+  });
+  
+  function generateSupplierData(type, location, filters) {
+    let suppliers = sampleSuppliers[type] || [];
+    
+    // Apply filters
+    if (filters.verifiedOnly) {
+      suppliers = suppliers.filter(s => s.verified);
+    }
+    if (filters.fastDelivery) {
+      suppliers = suppliers.filter(s => s.fastDelivery);
+    }
+    if (filters.bulkOrders) {
+      suppliers = suppliers.filter(s => s.bulkOrders);
+    }
+    
+    // Add some generated suppliers if we have few results
+    if (suppliers.length < 5) {
+      const additionalSuppliers = generateAdditionalSuppliers(type, location, 5 - suppliers.length);
+      suppliers = [...suppliers, ...additionalSuppliers];
+    }
+    
+    return suppliers;
+  }
+  
+  function generateAdditionalSuppliers(type, location, count) {
+    const cities = ['Pune', 'Mumbai', 'Nashik', 'Aurangabad', 'Kolhapur', 'Sangli', 'Solapur'];
+    const names = [
+      'AgriMax Solutions', 'Farm Fresh Supplies', 'Rural Development Co.',
+      'Green Tech Agro', 'Krishi Kendra', 'Bharat Agri Mart',
+      'Village Supply Chain', 'Modern Krishi', 'Agro Innovation Hub'
+    ];
+    
+    return Array.from({length: count}, (_, i) => ({
+      name: names[Math.floor(Math.random() * names.length)],
+      type: type,
+      rating: (4.0 + Math.random() * 1).toFixed(1),
+      reviews: 50 + Math.floor(Math.random() * 300),
+      distance: 10 + Math.floor(Math.random() * 100),
+      city: cities[Math.floor(Math.random() * cities.length)],
+      phone: `+91-98765432${Math.floor(Math.random() * 100).toString().padStart(2, '0')}`,
+      verified: Math.random() > 0.2,
+      fastDelivery: Math.random() > 0.4,
+      bulkOrders: Math.random() > 0.3,
+      specialties: [`${type} Specialty`, 'Quality Products'],
+      priceRange: '₹500-2000/unit'
+    }));
+  }
+  
+  function renderSupplierCards(supplierData) {
+    if (supplierData.length === 0) {
+      supplierGrid.innerHTML = "<div class='no-suppliers'>No suppliers found matching your criteria. Try adjusting your filters.</div>";
+      return;
+    }
+    
+    supplierGrid.innerHTML = supplierData.map((supplier, index) => renderSupplierCard(supplier, index)).join("");
+  }
+  
+  function renderSupplierCard(supplier, index) {
+    const ratingStars = generateStarRating(supplier.rating);
+    const verificationBadge = supplier.verified ? '<span class="verification-badge">✅ Verified</span>' : '';
+    const deliveryBadge = supplier.fastDelivery ? '<span class="delivery-badge">🚚 Fast Delivery</span>' : '';
+    
+    return `
+      <article class="supplier-card">
+        <div class="supplier-card-header">
+          <div class="supplier-info">
+            <h3 class="supplier-name">${supplier.name}</h3>
+            <div class="supplier-meta">
+              <span class="supplier-type">${supplier.type}</span>
+              <span class="supplier-location">📍 ${supplier.city}</span>
+            </div>
+          </div>
+          <div class="supplier-badges">
+            ${verificationBadge}
+            ${deliveryBadge}
+          </div>
+        </div>
+        
+        <div class="supplier-rating">
+          <div class="rating-stars">${ratingStars}</div>
+          <span class="rating-text">${supplier.rating} (${supplier.reviews} reviews)</span>
+        </div>
+        
+        <div class="supplier-details">
+          <div class="detail-row">
+            <span class="detail-icon">📦</span>
+            <div class="detail-content">
+              <span class="detail-label">Specialties:</span>
+              <span class="detail-value">${supplier.specialties.join(', ')}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">💰</span>
+            <div class="detail-content">
+              <span class="detail-label">Price Range:</span>
+              <span class="detail-value">${supplier.priceRange}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div class="detail-content">
+              <span class="detail-label">Distance:</span>
+              <span class="detail-value">${supplier.distance} km away</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📞</span>
+            <div class="detail-content">
+              <span class="detail-label">Contact:</span>
+              <span class="detail-value">${supplier.phone}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="supplier-features">
+          ${supplier.bulkOrders ? '<span class="feature-tag">📦 Bulk Orders</span>' : ''}
+          ${supplier.fastDelivery ? '<span class="feature-tag">⚡ Fast Delivery</span>' : ''}
+          ${supplier.verified ? '<span class="feature-tag">✅ Verified</span>' : ''}
+        </div>
+        
+        <div class="supplier-actions">
+          <button class="supplier-card-btn primary" onclick="contactSupplier('${supplier.name}', '${supplier.phone}')">
+            📞 Contact Now
+          </button>
+          <button class="supplier-card-btn secondary" onclick="viewProfile('${supplier.name}')">
+            👁️ View Profile
+          </button>
+        </div>
+      </article>
+    `;
+  }
+  
+  function generateStarRating(rating) {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 !== 0;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+    
+    return '⭐'.repeat(fullStars) + 
+           (hasHalfStar ? '⭐' : '') + 
+           '☆'.repeat(emptyStars);
+  }
+  
+  // Advanced search functionality
+  document.getElementById('advanced-search').addEventListener('click', function() {
+    alert('Opening advanced search filters...');
+  });
+  
+  // Card action functions
+  window.contactSupplier = function(name, phone) {
+    alert(`Connecting you with ${name}\nPhone: ${phone}\n\nThis will open your phone app or messaging service.`);
+  };
+  
+  window.viewProfile = function(name) {
+    alert(`Opening detailed profile for ${name}...\n\nThis will show complete supplier information, past reviews, and product catalog.`);
+  };
+  
+  // Auto-update network status
+  setInterval(() => {
+    document.getElementById('network-status').textContent = `Network Status: Active (${Math.floor(Math.random() * 100) + 2800} suppliers online)`;
+  }, 5000);
+});
+</script>
+{% endblock %}

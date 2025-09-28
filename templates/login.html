@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Login — KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Login page specific styles */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Login Page -->
+<section class="auth-section">
+  <div class="auth-background">
+    <div class="auth-gradient"></div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </div>
+  
+  <div class="auth-container">
+    <div class="auth-content">
+      <!-- Brand Header -->
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <div class="logo">KS</div>
+        </div>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Continue your smart farming journey with KhetSaathi</p>
+      </div>
+      
+      <!-- Login Form -->
+      <div class="auth-form-container">
+        <form class="auth-form" id="loginForm">
+          <div class="form-header">
+            <h2>Sign In to Your Account</h2>
+            <div class="form-tabs">
+              <button type="button" class="tab-btn active" data-tab="mobile">Mobile</button>
+              <button type="button" class="tab-btn" data-tab="email">Email</button>
+              <button type="button" class="tab-btn" data-tab="aadhaar">Aadhaar</button>
+            </div>
+          </div>
+          
+          <!-- Mobile Login -->
+          <div class="tab-content active" data-content="mobile">
+            <div class="input-group">
+              <label class="input-label">Mobile Number</label>
+              <div class="input-wrapper">
+                <span class="input-prefix">+91</span>
+                <input type="tel" class="auth-input" id="mobile" placeholder="Enter your mobile number" maxlength="10" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label class="input-label">Password</label>
+              <div class="input-wrapper">
+                <input type="password" class="auth-input" id="password" placeholder="Enter your password" required>
+                <button type="button" class="input-suffix" onclick="togglePassword('password')">
+                  <span class="eye-icon">👁️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Email Login -->
+          <div class="tab-content" data-content="email">
+            <div class="input-group">
+              <label class="input-label">Email Address</label>
+              <input type="email" class="auth-input" id="email" placeholder="Enter your email address" required>
+            </div>
+            
+            <div class="input-group">
+              <label class="input-label">Password</label>
+              <div class="input-wrapper">
+                <input type="password" class="auth-input" id="email-password" placeholder="Enter your password" required>
+                <button type="button" class="input-suffix" onclick="togglePassword('email-password')">
+                  <span class="eye-icon">👁️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Aadhaar Login -->
+          <div class="tab-content" data-content="aadhaar">
+            <div class="input-group">
+              <label class="input-label">Aadhaar Number</label>
+              <div class="input-wrapper">
+                <input type="text" class="auth-input" id="aadhaar" placeholder="XXXX-XXXX-XXXX" maxlength="14" required>
+                <div class="input-icon">🆔</div>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label class="input-label">OTP</label>
+              <div class="otp-container">
+                <input type="text" class="auth-input" id="aadhaar-otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                <button type="button" class="otp-btn" id="sendOtpBtn">Send OTP</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Remember & Forgot -->
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          
+          <!-- Submit Button -->
+          <button type="submit" class="auth-btn-primary" id="loginBtn">
+            <span class="btn-text">Sign In</span>
+            <div class="btn-loader" id="loginLoader" style="display: none;"></div>
+          </button>
+          
+          <!-- Alternative Login -->
+          <div class="auth-divider">
+            <span>Or continue with</span>
+          </div>
+          
+          <div class="social-login">
+            <button type="button" class="social-btn google-btn">
+              <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" height="20">
+              <span>Google</span>
+            </button>
+            <button type="button" class="social-btn facebook-btn">
+              <span style="color: #1877f2;">📘</span>
+              <span>Facebook</span>
+            </button>
+          </div>
+          
+          <!-- Sign Up Link -->
+          <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('signup_page') }}" class="signup-link">Sign up free</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Side Panel -->
+    <div class="auth-side-panel">
+      <div class="panel-content">
+        <div class="panel-icon">🌾</div>
+        <h3>Join 10,000+ Farmers</h3>
+        <p>Boost your harvest with AI-powered recommendations, weather insights, and market intelligence.</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Personalized crop recommendations</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Real-time weather updates</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Market price tracking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Login page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const target = this.dataset.tab;
+      
+      // Remove active classes
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      
+      // Add active classes
+      this.classList.add('active');
+      document.querySelector(`[data-content="${target}"]`).classList.add('active');
+    });
+  });
+  
+  // Aadhaar formatting
+  document.getElementById('aadhaar').addEventListener('input', function() {
+    let value = this.value.replace(/\D/g, '');
+    value = value.replace(/(\d{4})(\d{4})(\d{4})/, '$1-$2-$3');
+    this.value = value;
+  });
+  
+  // Mobile number validation
+  document.getElementById('mobile').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '');
+  });
+  
+  // OTP functionality
+  document.getElementById('sendOtpBtn').addEventListener('click', function() {
+    const aadhaarInput = document.getElementById('aadhaar');
+    if (aadhaarInput.value.length === 14) {
+      this.textContent = 'Sending...';
+      setTimeout(() => {
+        this.textContent = 'Resend (30s)';
+        this.disabled = true;
+        let countdown = 30;
+        const interval = setInterval(() => {
+          countdown--;
+          this.textContent = `Resend (${countdown}s)`;
+          if (countdown === 0) {
+            this.textContent = 'Send OTP';
+            this.disabled = false;
+            clearInterval(interval);
+          }
+        }, 1000);
+      }, 2000);
+    } else {
+      alert('Please enter a valid Aadhaar number');
+    }
+  });
+  
+  // Form submission
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const loginBtn = document.getElementById('loginBtn');
+    const loader = document.getElementById('loginLoader');
+    const btnText = loginBtn.querySelector('.btn-text');
+    
+    // Show loading
+    btnText.style.display = 'none';
+    loader.style.display = 'block';
+    loginBtn.disabled = true;
+    
+    // Simulate login process
+    setTimeout(() => {
+      // Hide loading
+      btnText.style.display = 'block';
+      loader.style.display = 'none';
+      loginBtn.disabled = false;
+      
+      // Redirect to dashboard (or show success)
+      alert('Login successful! Redirecting to dashboard...');
+      // window.location.href = '/dashboard';
+    }, 2000);
+  });
+});
+
+// Password toggle function
+function togglePassword(inputId) {
+  const input = document.getElementById(inputId);
+  const icon = input.parentNode.querySelector('.eye-icon');
+  
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.textContent = '🙈';
+  } else {
+    input.type = 'password';
+    icon.textContent = '👁️';
+  }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% block title %}KhetSaathi — AI Agriculture Platform{% endblock %}
+
+{% block content %}
+<!-- Compact, Visual-First Hero Section -->
+<section class="hero-section">
+  <div class="hero-background">
+    <div class="gradient-mesh"></div>
+    <div class="floating-elements">
+      <div class="float-element float-1"></div>
+      <div class="float-element float-2"></div>
+      <div class="float-element float-3"></div>
+    </div>
+  </div>
+  
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🤖</span>
+        <span>AI-Powered Platform</span>
+        <div class="badge-pulse"></div>
+      </div>
+      
+      <h1 class="hero-title">
+        <span class="title-line">Smart Farming</span>
+        <span class="title-accent">Made Simple</span>
+        <div class="title-underline"></div>
+      </h1>
+      
+      <p class="hero-subtitle">
+        Get crop recommendations, weather insights, market prices, suppliers, and workforce—all in one intelligent platform.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="{{ url_for('recommend_page') }}" class="btn-hero btn-primary">
+          <span class="btn-icon">🌾</span>
+          <span>Get Started</span>
+          <div class="btn-glow"></div>
+        </a>
+        <a href="#platforms" class="btn-hero btn-secondary">
+          <span class="btn-icon">👁️</span>
+          <span>Explore Features</span>
+        </a>
+      </div>
+      
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-icon">⚡</div>
+          <div class="metric-content">
+            <div class="metric-value">5-in-1</div>
+            <div class="metric-label">Platform</div>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon">🎯</div>
+          <div class="metric-content">
+            <div class="metric-value">95%</div>
+            <div class="metric-label">Accuracy</div>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon">📱</div>
+          <div class="metric-content">
+            <div class="metric-value">24/7</div>
+            <div class="metric-label">Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="visual-container">
+        <div class="platform-preview">
+          <div class="preview-tabs">
+            <div class="tab active" data-tab="recommendations">🌾</div>
+            <div class="tab" data-tab="weather">🌤️</div>
+            <div class="tab" data-tab="market">📊</div>
+            <div class="tab" data-tab="network">🤝</div>
+          </div>
+          <div class="preview-content">
+            <div class="content-panel active" data-content="recommendations">
+              <div class="panel-header">
+                <h4>AI Recommendations</h4>
+                <span class="live-indicator">● LIVE</span>
+              </div>
+              <div class="recommendation-item">
+                <span class="crop-icon">🌾</span>
+                <div class="crop-details">
+                  <span class="crop-name">Wheat</span>
+                  <span class="crop-score">Score: 92/100</span>
+                </div>
+                <span class="crop-trend">↗️ +15%</span>
+              </div>
+              <div class="recommendation-item">
+                <span class="crop-icon">🌽</span>
+                <div class="crop-details">
+                  <span class="crop-name">Maize</span>
+                  <span class="crop-score">Score: 87/100</span>
+                </div>
+                <span class="crop-trend">↗️ +8%</span>
+              </div>
+            </div>
+            <div class="content-panel" data-content="weather">
+              <div class="weather-widget">
+                <div class="weather-main">
+                  <span class="weather-icon">⛅</span>
+                  <div class="weather-temp">
+                    <span class="temp-value">28°</span>
+                    <span class="temp-desc">Partly Cloudy</span>
+                  </div>
+                </div>
+                <div class="weather-advice">💡 Perfect for irrigation today</div>
+              </div>
+            </div>
+            <div class="content-panel" data-content="market">
+              <div class="market-widget">
+                <div class="price-item">
+                  <span class="commodity">Wheat</span>
+                  <span class="price">₹2,950/q</span>
+                  <span class="change up">+2.5%</span>
+                </div>
+                <div class="price-item">
+                  <span class="commodity">Rice</span>
+                  <span class="price">₹3,200/q</span>
+                  <span class="change stable">0%</span>
+                </div>
+              </div>
+            </div>
+            <div class="content-panel" data-content="network">
+              <div class="network-widget">
+                <div class="network-stat">
+                  <span class="stat-number">2,845</span>
+                  <span class="stat-label">Verified Suppliers</span>
+                </div>
+                <div class="network-stat">
+                  <span class="stat-number">1,256</span>
+                  <span class="stat-label">Active Workers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compact Platforms Section -->
+<section class="platforms-section" id="platforms">
+  <div class="platforms-container">
+    <div class="section-header">
+      <h2>Everything You Need in One Place</h2>
+      <p>Five powerful tools designed for modern agriculture</p>
+    </div>
+    
+    <div class="platforms-grid">
+      <a href="{{ url_for('recommend_page') }}" class="platform-card card-1">
+        <div class="card-icon">🧠</div>
+        <h3>Fasal Sujhavak</h3>
+        <p>AI crop recommendations with profit optimization</p>
+        <div class="card-arrow">→</div>
+      </a>
+      
+      <a href="{{ url_for('weather_page') }}" class="platform-card card-2">
+        <div class="card-icon">🌤️</div>
+        <h3>Mausam Mitra</h3>
+        <p>Smart weather forecasting with farm advisories</p>
+        <div class="card-arrow">→</div>
+      </a>
+      
+      <a href="{{ url_for('mandi_page') }}" class="platform-card card-3">
+        <div class="card-icon">📊</div>
+        <h3>Mandi Bhav</h3>
+        <p>Live market prices and trend analysis</p>
+        <div class="card-arrow">→</div>
+      </a>
+      
+      <a href="{{ url_for('suppliers_page') }}" class="platform-card card-4">
+        <div class="card-icon">🏪</div>
+        <h3>Sthaniya Vikreta</h3>
+        <p>Verified supplier network with quality ratings</p>
+        <div class="card-arrow">→</div>
+      </a>
+      
+      <a href="{{ url_for('labour_page') }}" class="platform-card card-5">
+        <div class="card-icon">👥</div>
+        <h3>Mazdoor Khoj</h3>
+        <p>Skilled workforce matching and management</p>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Impact Numbers Section -->
+<section class="impact-section">
+  <div class="impact-container">
+    <div class="impact-grid">
+      <div class="impact-item">
+        <div class="impact-number">40%</div>
+        <div class="impact-text">Better Yields</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">60%</div>
+        <div class="impact-text">Cost Savings</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">24/7</div>
+        <div class="impact-text">AI Support</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">5000+</div>
+        <div class="impact-text">Farmers Trust Us</div>
+      </div>
+    </div>
+    
+    <div class="impact-cta">
+      <h2>Ready to Transform Your Farm?</h2>
+      <a href="{{ url_for('recommend_page') }}" class="btn-impact">
+        <span>Start Your Journey</span>
+        <div class="btn-shine"></div>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced homepage interactions
+document.addEventListener('DOMContentLoaded', function() {
+  // Interactive platform preview tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.content-panel');
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const targetContent = this.dataset.tab;
+      
+      // Remove active classes
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      
+      // Add active classes
+      this.classList.add('active');
+      document.querySelector(`[data-content="${targetContent}"]`).classList.add('active');
+    });
+  });
+  
+  // Auto-cycle through tabs
+  let currentTab = 0;
+  const tabCycle = setInterval(() => {
+    tabs[currentTab].classList.remove('active');
+    panels[currentTab].classList.remove('active');
+    
+    currentTab = (currentTab + 1) % tabs.length;
+    
+    tabs[currentTab].classList.add('active');
+    panels[currentTab].classList.add('active');
+  }, 4000);
+  
+  // Stop auto-cycle on hover
+  document.querySelector('.platform-preview').addEventListener('mouseenter', () => {
+    clearInterval(tabCycle);
+  });
+  
+  // Hero title animation
+  const titleLines = document.querySelectorAll('.title-line, .title-accent');
+  titleLines.forEach((line, index) => {
+    setTimeout(() => {
+      line.classList.add('animate-in');
+    }, 500 + (index * 300));
+  });
+  
+  // Floating elements animation
+  function animateFloatingElements() {
+    document.querySelectorAll('.float-element').forEach((el, index) => {
+      const duration = 4000 + (index * 800);
+      const delay = index * 400;
+      
+      setTimeout(() => {
+        el.style.animation = `float ${duration}ms ease-in-out infinite`;
+        el.style.animationDelay = `${delay}ms`;
+      }, 100);
+    });
+  }
+  
+  // Scroll reveal for platform cards
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('animate-in');
+        }, index * 150);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Observe platform cards
+  document.querySelectorAll('.platform-card').forEach(card => {
+    observer.observe(card);
+  });
+  
+  // Impact numbers counter animation
+  const impactObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const numberElement = entry.target.querySelector('.impact-number');
+        const targetText = numberElement.textContent;
+        const isPercentage = targetText.includes('%');
+        const targetNumber = parseInt(targetText.replace(/[^0-9]/g, ''));
+        
+        let currentNumber = 0;
+        const increment = Math.ceil(targetNumber / 50);
+        
+        const counter = setInterval(() => {
+          currentNumber += increment;
+          if (currentNumber >= targetNumber) {
+            currentNumber = targetNumber;
+            clearInterval(counter);
+          }
+          numberElement.textContent = currentNumber + (isPercentage ? '%' : targetText.includes('+') ? '+' : '');
+        }, 50);
+        
+        impactObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  document.querySelectorAll('.impact-item').forEach(item => {
+    impactObserver.observe(item);
+  });
+  
+  animateFloatingElements();
+});
+</script>
+{% endblock %}

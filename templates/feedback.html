@@ -1,0 +1,552 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback & Support — KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Classy feedback page styling */
+.feedback-hero {
+  background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 60px 40px;
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.feedback-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.feedback-form-section {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(43, 122, 120, 0.08);
+  border: 1px solid rgba(43, 122, 120, 0.1);
+}
+
+.feedback-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feedback-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.feedback-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(43, 122, 120, 0.12);
+  border-color: var(--brand);
+}
+
+.feedback-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+}
+
+.rating-container {
+  margin: 24px 0;
+}
+
+.star-rating {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.star {
+  font-size: 2rem;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.star.active,
+.star:hover {
+  color: #fbbf24;
+  transform: scale(1.1);
+}
+
+.feedback-category {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.category-chip {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.category-chip:hover {
+  border-color: var(--brand);
+  background: rgba(43, 122, 120, 0.05);
+}
+
+.category-chip.selected {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.testimonial-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-left: 4px solid var(--brand);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: #374151;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.testimonial-author {
+  font-weight: 600;
+  color: var(--brand);
+  font-size: 0.9rem;
+}
+
+.success-animation {
+  text-align: center;
+  padding: 40px;
+  display: none;
+}
+
+.checkmark-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn 0.6s ease-out;
+}
+
+.checkmark {
+  color: white;
+  font-size: 2.5rem;
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .feedback-hero {
+    padding: 40px 20px;
+  }
+  
+  .feedback-form-section {
+    padding: 24px;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Feedback Hero Section -->
+  <div class="feedback-hero">
+    <div style="position: relative; z-index: 2;">
+      <div style="font-size: 4rem; margin-bottom: 20px;">💬</div>
+      <h1 style="font-size: 2.5rem; margin-bottom: 16px; font-weight: 800;">
+        Share Your Feedback
+      </h1>
+      <p style="font-size: 1.1rem; opacity: 0.95; max-width: 600px; margin: 0 auto;">
+        Your insights help us improve KhetSaathi and serve farmers better. 
+        Tell us about your experience and suggest new features.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Feedback Content -->
+  <div class="feedback-grid">
+    
+    <!-- Feedback Form -->
+    <div class="feedback-form-section">
+      <h2 style="margin-bottom: 8px; color: #111827;">📝 Tell Us What You Think</h2>
+      <p style="color: #6b7280; margin-bottom: 30px;">Your feedback shapes the future of smart farming</p>
+      
+      <form id="feedbackForm">
+        
+        <!-- User Information -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: #111827; margin-bottom: 16px;">👤 About You</h3>
+          <div class="form-grid">
+            <div>
+              <label class="label" for="userName" style="color: #111827; font-weight: 600;">Name</label>
+              <input class="input" type="text" id="userName" placeholder="Your full name" required />
+            </div>
+            <div>
+              <label class="label" for="userEmail" style="color: #111827; font-weight: 600;">Email</label>
+              <input class="input" type="email" id="userEmail" placeholder="your@email.com" required />
+            </div>
+            <div>
+              <label class="label" for="userLocation" style="color: #111827; font-weight: 600;">Location</label>
+              <input class="input" type="text" id="userLocation" placeholder="Village, District, State" />
+            </div>
+            <div>
+              <label class="label" for="userType" style="color: #111827; font-weight: 600;">You are a</label>
+              <select class="select" id="userType" required>
+                <option value="">Select your role</option>
+                <option value="farmer">Farmer</option>
+                <option value="agricultural-expert">Agricultural Expert</option>
+                <option value="student">Student/Researcher</option>
+                <option value="government-official">Government Official</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Rating -->
+        <div class="rating-container">
+          <h3 style="color: #111827; margin-bottom: 8px;">⭐ Overall Experience</h3>
+          <p style="color: #6b7280; margin-bottom: 16px; font-size: 0.9rem;">How would you rate KhetSaathi overall?</p>
+          <div class="star-rating" id="overallRating">
+            <span class="star" data-rating="1">⭐</span>
+            <span class="star" data-rating="2">⭐</span>
+            <span class="star" data-rating="3">⭐</span>
+            <span class="star" data-rating="4">⭐</span>
+            <span class="star" data-rating="5">⭐</span>
+          </div>
+          <div id="ratingText" style="text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 8px;"></div>
+        </div>
+
+        <!-- Feedback Category -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: #111827; margin-bottom: 8px;">🏷️ What's this feedback about?</h3>
+          <p style="color: #6b7280; margin-bottom: 16px; font-size: 0.9rem;">Select the relevant category (multiple selections allowed)</p>
+          <div class="feedback-category">
+            <div class="category-chip" data-category="recommendations">🤖 AI Recommendations</div>
+            <div class="category-chip" data-category="hardware">🔬 Hardware Integration</div>
+            <div class="category-chip" data-category="interface">🎨 User Interface</div>
+            <div class="category-chip" data-category="features">⚡ New Features</div>
+            <div class="category-chip" data-category="performance">🚀 Performance</div>
+            <div class="category-chip" data-category="support">🛠️ Support</div>
+            <div class="category-chip" data-category="language">🌐 Language/Translation</div>
+            <div class="category-chip" data-category="other">💡 Other</div>
+          </div>
+        </div>
+
+        <!-- Detailed Feedback -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: #111827; margin-bottom: 8px;">💭 Your Detailed Feedback</h3>
+          <p style="color: #6b7280; margin-bottom: 16px; font-size: 0.9rem;">Share your thoughts, suggestions, or report any issues</p>
+          <textarea class="input" id="feedbackText" rows="6" 
+                    style="resize: vertical; min-height: 120px;" 
+                    placeholder="Tell us about your experience, what you liked, what could be improved, or suggest new features..."
+                    required></textarea>
+        </div>
+
+        <!-- Feature Requests -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: #111827; margin-bottom: 8px;">🚀 Feature Suggestions</h3>
+          <p style="color: #6b7280; margin-bottom: 16px; font-size: 0.9rem;">What features would you like to see in future updates?</p>
+          <textarea class="input" id="featureRequests" rows="4" 
+                    style="resize: vertical;" 
+                    placeholder="e.g., Weather alerts, Market price predictions, Crop disease identification, Mobile app, etc."></textarea>
+        </div>
+
+        <!-- Priority Level -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: #111827; margin-bottom: 8px;">🎯 Feedback Priority</h3>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="radio" name="priority" value="low" style="accent-color: var(--brand);" />
+              <span style="color: #22c55e;">🟢 Suggestion</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="radio" name="priority" value="medium" style="accent-color: var(--brand);" checked />
+              <span style="color: #f59e0b;">🟡 Improvement</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="radio" name="priority" value="high" style="accent-color: var(--brand);" />
+              <span style="color: #ef4444;">🔴 Critical Issue</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="text-align: center; margin-top: 40px;">
+          <button type="submit" class="btn-primary" 
+                  style="padding: 18px 36px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
+            <span>📤</span>
+            <span>Submit Feedback</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-animation" id="successMessage">
+        <div class="checkmark-circle">
+          <div class="checkmark">✓</div>
+        </div>
+        <h3 style="color: #111827; margin-bottom: 12px;">Thank You!</h3>
+        <p style="color: #6b7280;">Your feedback has been submitted successfully. We appreciate your input!</p>
+        <button onclick="resetForm()" class="btn-secondary" style="margin-top: 20px;">
+          Submit Another Feedback
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="feedback-sidebar">
+      
+      <!-- Quick Stats -->
+      <div class="feedback-card">
+        <div class="feedback-icon">📊</div>
+        <h3 style="color: #111827; margin-bottom: 12px;">Community Stats</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center;">
+          <div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--brand);">2,847</div>
+            <div style="font-size: 0.8rem; color: #6b7280;">Active Farmers</div>
+          </div>
+          <div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--brand);">4.8★</div>
+            <div style="font-size: 0.8rem; color: #6b7280;">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="feedback-card">
+        <div class="feedback-icon">📞</div>
+        <h3 style="color: #111827; margin-bottom: 12px;">Need Immediate Help?</h3>
+        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 16px;">Contact our support team directly</p>
+        <div style="text-align: left;">
+          <div style="margin-bottom: 8px;">
+            <strong style="color: #111827;">📧 Email:</strong>
+            <div style="color: var(--brand); font-size: 0.9rem;">support@khetsaathi.com</div>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <strong style="color: #111827;">📱 WhatsApp:</strong>
+            <div style="color: var(--brand); font-size: 0.9rem;">+91 98765 43210</div>
+          </div>
+          <div>
+            <strong style="color: #111827;">⏰ Support Hours:</strong>
+            <div style="color: #6b7280; font-size: 0.9rem;">Mon-Sat, 9AM-6PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Testimonials -->
+      <div class="feedback-card" style="text-align: left;">
+        <div class="feedback-icon" style="text-align: center;">💬</div>
+        <h3 style="color: #111827; margin-bottom: 20px; text-align: center;">What Farmers Say</h3>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "KhetSaathi's AI recommendations helped me increase my wheat yield by 35%. The hardware integration is amazing!"
+          </div>
+          <div class="testimonial-author">- Ramesh Kumar, Punjab</div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Perfect soil analysis tool. Now I know exactly when to plant and what fertilizers to use."
+          </div>
+          <div class="testimonial-author">- Priya Devi, Haryana</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('💬 Feedback System Loaded');
+  
+  let selectedRating = 0;
+  let selectedCategories = [];
+  
+  // Star Rating System
+  const stars = document.querySelectorAll('.star');
+  const ratingText = document.getElementById('ratingText');
+  
+  const ratingTexts = {
+    1: '😞 Poor - Needs major improvement',
+    2: '😐 Fair - Could be better', 
+    3: '😊 Good - Meets expectations',
+    4: '😄 Very Good - Exceeds expectations',
+    5: '🤩 Excellent - Outstanding experience!'
+  };
+  
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      selectedRating = parseInt(this.dataset.rating);
+      updateStarDisplay();
+    });
+    
+    star.addEventListener('mouseover', function() {
+      const hoverRating = parseInt(this.dataset.rating);
+      highlightStars(hoverRating);
+      ratingText.textContent = ratingTexts[hoverRating];
+    });
+  });
+  
+  document.getElementById('overallRating').addEventListener('mouseleave', function() {
+    updateStarDisplay();
+  });
+  
+  function updateStarDisplay() {
+    stars.forEach((star, index) => {
+      star.classList.toggle('active', index < selectedRating);
+    });
+    ratingText.textContent = selectedRating > 0 ? ratingTexts[selectedRating] : 'Click to rate your experience';
+  }
+  
+  function highlightStars(rating) {
+    stars.forEach((star, index) => {
+      star.classList.toggle('active', index < rating);
+    });
+  }
+  
+  // Category Selection
+  const categoryChips = document.querySelectorAll('.category-chip');
+  categoryChips.forEach(chip => {
+    chip.addEventListener('click', function() {
+      const category = this.dataset.category;
+      
+      if (selectedCategories.includes(category)) {
+        selectedCategories = selectedCategories.filter(c => c !== category);
+        this.classList.remove('selected');
+      } else {
+        selectedCategories.push(category);
+        this.classList.add('selected');
+      }
+    });
+  });
+  
+  // Form Submission
+  document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Validate rating
+    if (selectedRating === 0) {
+      alert('Please provide a rating for your overall experience.');
+      return;
+    }
+    
+    // Get form data
+    const feedbackData = {
+      name: document.getElementById('userName').value,
+      email: document.getElementById('userEmail').value,
+      location: document.getElementById('userLocation').value,
+      userType: document.getElementById('userType').value,
+      rating: selectedRating,
+      categories: selectedCategories,
+      feedback: document.getElementById('feedbackText').value,
+      featureRequests: document.getElementById('featureRequests').value,
+      priority: document.querySelector('input[name="priority"]:checked').value,
+      timestamp: new Date().toISOString()
+    };
+    
+    console.log('📤 Submitting feedback:', feedbackData);
+    
+    // Show loading state
+    const submitBtn = document.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span>⏳</span><span>Submitting...</span>';
+    submitBtn.disabled = true;
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Hide form and show success message
+    document.querySelector('.feedback-form-section form').style.display = 'none';
+    document.getElementById('successMessage').style.display = 'block';
+    
+    // Reset button
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+    
+    // Scroll to success message
+    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+  });
+  
+  // Reset form function
+  window.resetForm = function() {
+    // Reset all form fields
+    document.getElementById('feedbackForm').reset();
+    
+    // Reset rating
+    selectedRating = 0;
+    updateStarDisplay();
+    
+    // Reset categories
+    selectedCategories = [];
+    categoryChips.forEach(chip => chip.classList.remove('selected'));
+    
+    // Show form and hide success message
+    document.querySelector('.feedback-form-section form').style.display = 'block';
+    document.getElementById('successMessage').style.display = 'none';
+    
+    // Scroll to top of form
+    document.querySelector('.feedback-form-section').scrollIntoView({ behavior: 'smooth' });
+  };
+  
+  // Initialize rating display
+  updateStarDisplay();
+  
+  console.log('✅ Feedback System Ready!');
+});
+</script>
+{% endblock %}

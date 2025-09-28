@@ -1,0 +1,702 @@
+{% extends "base.html" %}
+
+{% block title %}Mazdoor Khoj — Smart Workforce Platform | KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Page-specific labour enhancements */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Labour Hero Section -->
+<section class="labour-hero">
+  <div class="labour-hero-bg">
+    <div class="labour-gradient"></div>
+    <div class="labour-animation">
+      <div class="worker-icons">
+        <div class="worker-icon icon-1">👨‍🌾</div>
+        <div class="worker-icon icon-2">👩‍🌾</div>
+        <div class="worker-icon icon-3">🚜</div>
+        <div class="worker-icon icon-4">🌾</div>
+      </div>
+      <div class="skill-badges">
+        <div class="skill-badge badge-1">Harvesting</div>
+        <div class="skill-badge badge-2">Irrigation</div>
+        <div class="skill-badge badge-3">Spraying</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="labour-hero-container">
+    <div class="labour-hero-content">
+      <div class="page-breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span>→</span>
+        <span>Workforce Platform</span>
+      </div>
+      
+      <h1 class="labour-title">
+        <span class="labour-title-main">Mazdoor Khoj</span>
+        <span class="labour-title-sub">Smart Workforce Platform</span>
+      </h1>
+      
+      <p class="labour-description">
+        Connect with skilled agricultural workers in your area. Find experienced laborers for 
+        harvesting, irrigation, spraying, and general farm work with verified profiles and ratings.
+      </p>
+      
+      <div class="labour-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">👥</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Skilled Workers</div>
+            <div class="highlight-desc">Verified profiles</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">📅</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Available Now</div>
+            <div class="highlight-desc">Real-time status</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">⭐</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Rated Workers</div>
+            <div class="highlight-desc">Quality assured</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Labour Dashboard Section -->
+<section class="labour-dashboard">
+  <div class="dashboard-container">
+    
+    <!-- Workforce Stats Widget -->
+    <div class="workforce-stats">
+      <div class="stats-header">
+        <h3>Workforce Network</h3>
+        <div class="stats-status" id="workforce-status">
+          <span class="status-dot active"></span>
+          <span class="status-text">1,245 workers online</span>
+        </div>
+      </div>
+      
+      <div class="stats-overview">
+        <div class="stat-item available">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <div class="stat-number" id="available-count">856</div>
+            <div class="stat-label">Available Today</div>
+          </div>
+        </div>
+        <div class="stat-item skilled">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-content">
+            <div class="stat-number" id="skilled-count">692</div>
+            <div class="stat-label">Skilled Workers</div>
+          </div>
+        </div>
+        <div class="stat-item verified">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-content">
+            <div class="stat-number" id="verified-count">1,189</div>
+            <div class="stat-label">Verified Profiles</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="skill-distribution">
+        <h4>🏆 Top Skills Available</h4>
+        <div class="skills-list">
+          <div class="skill-item">
+            <div class="skill-bar">
+              <div class="skill-name">General Farm Work</div>
+              <div class="skill-progress">
+                <div class="skill-fill" style="width: 85%"></div>
+              </div>
+              <div class="skill-count">425 workers</div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-bar">
+              <div class="skill-name">Harvesting</div>
+              <div class="skill-progress">
+                <div class="skill-fill" style="width: 72%"></div>
+              </div>
+              <div class="skill-count">356 workers</div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-bar">
+              <div class="skill-name">Irrigation</div>
+              <div class="skill-progress">
+                <div class="skill-fill" style="width: 48%"></div>
+              </div>
+              <div class="skill-count">189 workers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Labour Search Form -->
+    <div class="labour-search-section">
+      <div class="search-header">
+        <h2>Find Agricultural Workers</h2>
+        <p>Search for skilled workers based on your farming requirements and timeline</p>
+      </div>
+      
+      <div class="search-form">
+        <div class="search-main">
+          <div class="search-group">
+            <!-- Add this after the existing search-group divs in search-main -->
+<div class="search-group">
+  <label class="labour-label" for="state-select">
+    <span class="label-icon">🏛️</span>
+    <span class="label-text">State</span>
+  </label>
+  <select class="labour-input" id="state-select">
+    <option value="">Select State</option>
+    <option value="Punjab">Punjab</option>
+    <option value="Haryana">Haryana</option>
+    <option value="Uttar Pradesh">Uttar Pradesh</option>
+    <option value="Maharashtra">Maharashtra</option>
+    <option value="Karnataka">Karnataka</option>
+    <option value="Tamil Nadu">Tamil Nadu</option>
+    <option value="Andhra Pradesh">Andhra Pradesh</option>
+    <option value="Telangana">Telangana</option>
+    <option value="Gujarat">Gujarat</option>
+    <option value="Rajasthan">Rajasthan</option>
+    <option value="Madhya Pradesh">Madhya Pradesh</option>
+    <option value="Bihar">Bihar</option>
+    <option value="West Bengal">West Bengal</option>
+    <option value="Odisha">Odisha</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+
+<div class="search-group">
+  <label class="labour-label" for="region-select">
+    <span class="label-icon">📍</span>
+    <span class="label-text">Region/District</span>
+  </label>
+  <select class="labour-input" id="region-select" disabled>
+    <option value="">Select Region</option>
+  </select>
+</div>
+
+            <label class="labour-label" for="skill-select">
+              <span class="label-icon">🛠️</span>
+              <span class="label-text">Required Skill</span>
+            </label>
+            <select class="labour-input" id="skill-select">
+              <option value="">Select Skill Type</option>
+              <option value="General">👨‍🌾 General Farm Work</option>
+              <option value="Harvest">🌾 Harvesting & Threshing</option>
+              <option value="Irrigation">💧 Irrigation & Water Management</option>
+              <option value="Spraying">🛡️ Pesticide & Fertilizer Spraying</option>
+              <option value="Planting">🌱 Planting & Sowing</option>
+              <option value="Machinery">🚜 Farm Machinery Operation</option>
+              <option value="Livestock">🐄 Livestock Care</option>
+              <option value="Processing">📦 Post-Harvest Processing</option>
+            </select>
+          </div>
+          
+          <div class="search-group">
+            <label class="labour-label" for="work-date">
+              <span class="label-icon">📅</span>
+              <span class="label-text">Work Date</span>
+            </label>
+            <input class="labour-input" id="work-date" type="date" />
+          </div>
+          
+          <div class="search-group">
+            <label class="labour-label" for="duration">
+              <span class="label-icon">⏱️</span>
+              <span class="label-text">Duration</span>
+            </label>
+            <select class="labour-input" id="duration">
+              <option value="1">1 Day</option>
+              <option value="2-3">2-3 Days</option>
+              <option value="week">1 Week</option>
+              <option value="month">1 Month</option>
+              <option value="seasonal">Seasonal</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="search-filters">
+          <label class="labour-label">
+            <span class="label-icon">⚙️</span>
+            <span class="label-text">Preferences</span>
+          </label>
+          <div class="filter-options">
+            <label class="filter-checkbox">
+              <input type="checkbox" id="verified-workers" checked>
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Verified Only</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="experienced-workers">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">5+ Years Experience</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="team-leaders">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Team Leaders</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="own-tools">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Own Tools Available</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="search-actions">
+          <button class="labour-btn-primary" id="find-workers">
+            <span class="btn-icon">🔍</span>
+            <span class="btn-text">Find Workers</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="labour-btn-secondary" id="post-requirement">
+            <span class="btn-icon">📢</span>
+            <span class="btn-text">Post Requirement</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Worker Results Section -->
+<section class="worker-results" id="worker-results">
+  <div class="results-container">
+    <div class="results-header">
+      <h2>Available Agricultural Workers</h2>
+      <div class="results-sort">
+        <label for="worker-sort">Sort by:</label>
+        <select id="worker-sort" class="sort-select">
+          <option value="rating">Highest Rating</option>
+          <option value="distance">Nearest First</option>
+          <option value="experience">Most Experienced</option>
+          <option value="availability">Available Now</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Worker Cards Grid -->
+    <div id="worker-grid" class="worker-grid"></div>
+    
+    <!-- Loading State -->
+    <div class="worker-loading" id="worker-loading" style="display: none;">
+      <div class="loading-worker-animation">
+        <div class="worker-spinner"></div>
+        <div class="loading-workers">
+          <div class="loading-worker worker-1">👨‍🌾</div>
+          <div class="loading-worker worker-2">👩‍🌾</div>
+          <div class="loading-worker worker-3">👨‍🌾</div>
+        </div>
+        <div class="loading-text">
+          <div class="loading-title">Finding Workers</div>
+          <div class="loading-subtitle">Matching skills with your requirements...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workforce Benefits Section -->
+<section class="workforce-benefits">
+  <div class="benefits-container">
+    <div class="benefits-header">
+      <h2>Why Choose Our Workforce Platform?</h2>
+    </div>
+    
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h3>Skill Matching</h3>
+        <p>Advanced algorithms match workers' skills and experience with your specific farming needs</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📱</div>
+        <h3>Real-time Tracking</h3>
+        <p>Track work progress, attendance, and productivity with our mobile workforce management tools</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Fair Pricing</h3>
+        <p>Transparent pricing based on skills, experience, and local market rates with secure payments</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>Trust & Safety</h3>
+        <p>All workers undergo background verification and are rated by previous employers</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced labour page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const skillSelect = document.getElementById("skill-select");
+  const workDate = document.getElementById("work-date");
+  const workerGrid = document.getElementById("worker-grid");
+  const workerLoading = document.getElementById("worker-loading");
+  const workerResults = document.getElementById("worker-results");
+  const sortSelect = document.getElementById("worker-sort");
+  
+  let currentWorkerData = [];
+  
+  // Set default date to tomorrow
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  workDate.value = tomorrow.toISOString().split('T')[0];
+  
+  // Sample worker data
+  const sampleWorkers = {
+    "General": [
+      { name: "Ramesh Kumar", skill: "General", rating: 4.8, reviews: 156, experience: 8, distance: 5, village: "Khadki", district: "Pune", phone: "+91-9876543210", verified: true, teamLeader: true, ownTools: true, dailyRate: 350, languages: ["Hindi", "Marathi"], availability: "Available" },
+      { name: "Sunita Devi", skill: "General", rating: 4.6, reviews: 89, experience: 6, distance: 12, village: "Wagholi", district: "Pune", phone: "+91-9876543211", verified: true, teamLeader: false, ownTools: false, dailyRate: 300, languages: ["Hindi", "Marathi"], availability: "Available" },
+      { name: "Mohan Patil", skill: "General", rating: 4.7, reviews: 203, experience: 12, distance: 8, village: "Hadapsar", district: "Pune", phone: "+91-9876543212", verified: true, teamLeader: true, ownTools: true, dailyRate: 400, languages: ["Marathi", "English"], availability: "Busy until 28th" }
+    ],
+    "Harvest": [
+      { name: "Govind Singh", skill: "Harvest", rating: 4.9, reviews: 234, experience: 15, distance: 7, village: "Lohegaon", district: "Pune", phone: "+91-9876543213", verified: true, teamLeader: true, ownTools: true, dailyRate: 450, languages: ["Hindi", "Punjabi"], availability: "Available" },
+      { name: "Lakshmi Bai", skill: "Harvest", rating: 4.5, reviews: 78, experience: 5, distance: 18, village: "Chinchwad", district: "Pune", phone: "+91-9876543214", verified: true, teamLeader: false, ownTools: false, dailyRate: 320, languages: ["Hindi", "Marathi"], availability: "Available" }
+    ],
+    "Irrigation": [
+      { name: "Prakash Yadav", skill: "Irrigation", rating: 4.7, reviews: 145, experience: 10, distance: 15, village: "Baner", district: "Pune", phone: "+91-9876543215", verified: true, teamLeader: true, ownTools: true, dailyRate: 420, languages: ["Hindi", "Marathi"], availability: "Available" }
+    ],
+    "Spraying": [
+      { name: "Suresh Jadhav", skill: "Spraying", rating: 4.8, reviews: 167, experience: 9, distance: 22, village: "Wakad", district: "Pune", phone: "+91-9876543216", verified: true, teamLeader: false, ownTools: true, dailyRate: 380, languages: ["Marathi", "Hindi"], availability: "Available" }
+    ]
+  };
+  
+  // Sort functionality
+  sortSelect.addEventListener('change', function() {
+    if (currentWorkerData.length > 0) {
+      sortWorkers(this.value);
+    }
+  });
+  
+  function sortWorkers(sortType) {
+    let sortedData = [...currentWorkerData];
+    
+    switch(sortType) {
+      case 'rating':
+        sortedData.sort((a, b) => b.rating - a.rating);
+        break;
+      case 'distance':
+        sortedData.sort((a, b) => a.distance - b.distance);
+        break;
+      case 'experience':
+        sortedData.sort((a, b) => b.experience - a.experience);
+        break;
+      case 'availability':
+        sortedData.sort((a, b) => a.availability === 'Available' ? -1 : 1);
+        break;
+    }
+    
+    renderWorkerCards(sortedData);
+  }
+  
+  // Main search functionality
+  document.getElementById("find-workers").addEventListener("click", async () => {
+    const skill = skillSelect.value;
+    const date = workDate.value;
+    
+    if (!skill) {
+      alert('Please select a required skill');
+      skillSelect.focus();
+      return;
+    }
+    
+    if (!date) {
+      alert('Please select a work date');
+      workDate.focus();
+      return;
+    }
+    
+    // Show loading state
+    workerLoading.style.display = 'block';
+    workerGrid.innerHTML = '';
+    workerResults.style.display = 'block';
+    
+    // Scroll to results
+    workerResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 2800));
+    
+    try {
+      // Apply filters
+      const verifiedWorkers = document.getElementById('verified-workers').checked;
+      const experiencedWorkers = document.getElementById('experienced-workers').checked;
+      const teamLeaders = document.getElementById('team-leaders').checked;
+      const ownTools = document.getElementById('own-tools').checked;
+      
+      const workerData = generateWorkerData(skill, {
+        verifiedWorkers, experiencedWorkers, teamLeaders, ownTools
+      });
+      
+      currentWorkerData = workerData;
+      
+      workerLoading.style.display = 'none';
+      renderWorkerCards(workerData);
+      
+      // Animate cards in
+      setTimeout(() => {
+        document.querySelectorAll('.worker-card').forEach((card, index) => {
+          setTimeout(() => {
+            card.classList.add('animate-in');
+          }, index * 140);
+        });
+      }, 100);
+      
+    } catch (error) {
+      workerLoading.style.display = 'none';
+      workerGrid.innerHTML = "<div class='worker-error'>Failed to load workers. Please try again.</div>";
+    }
+  });
+  
+  function generateWorkerData(skill, filters) {
+    let workers = sampleWorkers[skill] || [];
+    
+    // Apply filters
+    if (filters.verifiedWorkers) {
+      workers = workers.filter(w => w.verified);
+    }
+    if (filters.experiencedWorkers) {
+      workers = workers.filter(w => w.experience >= 5);
+    }
+    if (filters.teamLeaders) {
+      workers = workers.filter(w => w.teamLeader);
+    }
+    if (filters.ownTools) {
+      workers = workers.filter(w => w.ownTools);
+    }
+    
+    // Add generated workers if we have few results
+    if (workers.length < 6) {
+      const additionalWorkers = generateAdditionalWorkers(skill, 6 - workers.length);
+      workers = [...workers, ...additionalWorkers];
+    }
+    
+    return workers;
+  }
+  
+  function generateAdditionalWorkers(skill, count) {
+    const names = [
+      'Rajesh Sharma', 'Priya Kumari', 'Amit Patel', 'Kavita Singh', 'Deepak Yadav',
+      'Anita Devi', 'Vijay Kumar', 'Meera Bai', 'Sanjay Gupta', 'Rekha Devi'
+    ];
+    const villages = ['Kothrud', 'Katraj', 'Warje', 'Karve Nagar', 'Bavdhan', 'Sus', 'Pashan'];
+    
+    return Array.from({length: count}, (_, i) => ({
+      name: names[Math.floor(Math.random() * names.length)],
+      skill: skill,
+      rating: (4.0 + Math.random() * 1).toFixed(1),
+      reviews: 25 + Math.floor(Math.random() * 200),
+      experience: 2 + Math.floor(Math.random() * 15),
+      distance: 5 + Math.floor(Math.random() * 50),
+      village: villages[Math.floor(Math.random() * villages.length)],
+      district: 'Pune',
+      phone: `+91-98765432${Math.floor(Math.random() * 100).toString().padStart(2, '0')}`,
+      verified: Math.random() > 0.2,
+      teamLeader: Math.random() > 0.6,
+      ownTools: Math.random() > 0.4,
+      dailyRate: 250 + Math.floor(Math.random() * 250),
+      languages: ['Hindi', 'Marathi'],
+      availability: Math.random() > 0.2 ? 'Available' : 'Busy until 30th'
+    }));
+  }
+  
+  function renderWorkerCards(workerData) {
+    if (workerData.length === 0) {
+      workerGrid.innerHTML = "<div class='no-workers'>No workers found matching your criteria. Try adjusting your filters.</div>";
+      return;
+    }
+    
+    workerGrid.innerHTML = workerData.map((worker, index) => renderWorkerCard(worker, index)).join("");
+  }
+  
+  function renderWorkerCard(worker, index) {
+    const ratingStars = generateStarRating(worker.rating);
+    const verificationBadge = worker.verified ? '<span class="verification-badge">✅ Verified</span>' : '';
+    const availabilityColor = worker.availability === 'Available' ? '#22c55e' : '#f59e0b';
+    const experienceBadge = worker.experience >= 10 ? '<span class="experience-badge">🏆 Expert</span>' : 
+                          worker.experience >= 5 ? '<span class="experience-badge">⭐ Experienced</span>' : '';
+    
+    return `
+      <article class="worker-card">
+        <div class="worker-card-header">
+          <div class="worker-info">
+            <h3 class="worker-name">${worker.name}</h3>
+            <div class="worker-meta">
+              <span class="worker-skill">🛠️ ${worker.skill} Work</span>
+              <span class="worker-location">📍 ${worker.village}, ${worker.district}</span>
+            </div>
+          </div>
+          <div class="worker-badges">
+            ${verificationBadge}
+            ${experienceBadge}
+          </div>
+        </div>
+        
+        <div class="worker-rating">
+          <div class="rating-stars">${ratingStars}</div>
+          <span class="rating-text">${worker.rating} (${worker.reviews} reviews)</span>
+        </div>
+        
+        <div class="worker-details">
+          <div class="detail-row">
+            <span class="detail-icon">💼</span>
+            <div class="detail-content">
+              <span class="detail-label">Experience:</span>
+              <span class="detail-value">${worker.experience} years</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">💰</span>
+            <div class="detail-content">
+              <span class="detail-label">Daily Rate:</span>
+              <span class="detail-value">₹${worker.dailyRate}/day</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div class="detail-content">
+              <span class="detail-label">Distance:</span>
+              <span class="detail-value">${worker.distance} km away</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📞</span>
+            <div class="detail-content">
+              <span class="detail-label">Contact:</span>
+              <span class="detail-value">${worker.phone}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">🗣️</span>
+            <div class="detail-content">
+              <span class="detail-label">Languages:</span>
+              <span class="detail-value">${worker.languages.join(', ')}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="worker-availability">
+          <span class="availability-status" style="color: ${availabilityColor}">
+            ${worker.availability === 'Available' ? '✅' : '⏳'} ${worker.availability}
+          </span>
+        </div>
+        
+        <div class="worker-features">
+          ${worker.teamLeader ? '<span class="feature-tag">👥 Team Leader</span>' : ''}
+          ${worker.ownTools ? '<span class="feature-tag">🔧 Own Tools</span>' : ''}
+          ${worker.verified ? '<span class="feature-tag">✅ Verified</span>' : ''}
+        </div>
+        
+        <div class="worker-actions">
+          <button class="worker-card-btn primary" onclick="contactWorker('${worker.name}', '${worker.phone}')">
+            📞 Contact Now
+          </button>
+          <button class="worker-card-btn secondary" onclick="viewWorkerProfile('${worker.name}')">
+            👁️ View Profile
+          </button>
+        </div>
+      </article>
+    `;
+  }
+  
+  function generateStarRating(rating) {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 !== 0;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+    
+    return '⭐'.repeat(fullStars) + 
+           (hasHalfStar ? '⭐' : '') + 
+           '☆'.repeat(emptyStars);
+  }
+  
+  // Post requirement functionality
+  document.getElementById('post-requirement').addEventListener('click', function() {
+    alert('Opening job posting form...\n\nThis will allow you to post detailed work requirements and let workers apply directly.');
+  });
+  
+  // Card action functions
+  window.contactWorker = function(name, phone) {
+    alert(`Connecting you with ${name}\nPhone: ${phone}\n\nThis will open your phone app or messaging service to start the conversation.`);
+  };
+  
+  window.viewWorkerProfile = function(name) {
+    alert(`Opening detailed profile for ${name}...\n\nThis will show:\n• Complete work history\n• Skills and certifications\n• Previous employer reviews\n• Photo gallery of work\n• Availability calendar`);
+  };
+  
+  // Auto-update workforce status
+  setInterval(() => {
+    const onlineCount = 1200 + Math.floor(Math.random() * 100);
+    document.getElementById('workforce-status').innerHTML = `
+      <span class="status-dot active"></span>
+      <span class="status-text">${onlineCount} workers online</span>
+    `;
+  }, 8000);
+  
+  // Update skill distribution occasionally
+  setTimeout(() => {
+    document.getElementById('available-count').textContent = Math.floor(800 + Math.random() * 100);
+    document.getElementById('skilled-count').textContent = Math.floor(650 + Math.random() * 100);
+    document.getElementById('verified-count').textContent = Math.floor(1150 + Math.random() * 100);
+  }, 3000);
+});
+// Add this to your existing JavaScript section
+const stateRegions = {
+  'Punjab': ['Amritsar', 'Ludhiana', 'Patiala', 'Jalandhar', 'Bathinda', 'Mohali', 'Firozpur'],
+  'Haryana': ['Gurgaon', 'Faridabad', 'Panipat', 'Ambala', 'Yamunanagar', 'Rohtak', 'Hisar'],
+  'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Agra', 'Varanasi', 'Meerut', 'Allahabad', 'Bareilly'],
+  'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Aurangabad', 'Solapur', 'Kolhapur'],
+  'Karnataka': ['Bangalore', 'Mysore', 'Hubli', 'Belgaum', 'Mangalore', 'Gulbarga', 'Bellary'],
+  'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Salem', 'Tiruchirappalli', 'Tirunelveli'],
+  'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bhavnagar', 'Jamnagar'],
+  'Other': ['Enter Manually']
+};
+
+// Handle state selection change
+document.getElementById('state-select').addEventListener('change', function() {
+  const selectedState = this.value;
+  const regionSelect = document.getElementById('region-select');
+  
+  // Clear existing options
+  regionSelect.innerHTML = '<option value="">Select Region/District</option>';
+  
+  if (selectedState && stateRegions[selectedState]) {
+    // Enable region select and populate options
+    regionSelect.disabled = false;
+    
+    stateRegions[selectedState].forEach(region => {
+      const option = document.createElement('option');
+      option.value = region;
+      option.textContent = region;
+      regionSelect.appendChild(option);
+    });
+  } else {
+    // Disable region select
+    regionSelect.disabled = true;
+    regionSelect.innerHTML = '<option value="">First Select State</option>';
+  }
+});
+</script>
+{% endblock %}

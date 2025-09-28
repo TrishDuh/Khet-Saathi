@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block title %}Mandi Bhav — Smart Market Intelligence | KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Page-specific market enhancements */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Market Hero Section -->
+<section class="market-hero">
+  <div class="market-hero-bg">
+    <div class="market-gradient"></div>
+    <div class="market-animation">
+      <div class="chart-line"></div>
+      <div class="price-bubbles">
+        <div class="price-bubble bubble-1">₹2,850</div>
+        <div class="price-bubble bubble-2">₹3,120</div>
+        <div class="price-bubble bubble-3">₹2,975</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="market-hero-container">
+    <div class="market-hero-content">
+      <div class="page-breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span>→</span>
+        <span>Market Intelligence</span>
+      </div>
+      
+      <h1 class="market-title">
+        <span class="market-title-main">Mandi Bhav</span>
+        <span class="market-title-sub">Smart Market Intelligence</span>
+      </h1>
+      
+      <p class="market-description">
+        Get real-time market prices, trend analysis, and optimal selling strategies 
+        to maximize your agricultural profitability across India's mandis.
+      </p>
+      
+      <div class="market-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">📊</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Live Prices</div>
+            <div class="highlight-desc">Real-time updates</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">📈</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Trend Analysis</div>
+            <div class="highlight-desc">7-day forecasts</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">🎯</span>
+          <div class="highlight-text">
+            <div class="highlight-title">Best Rates</div>
+            <div class="highlight-desc">Optimized selling</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Market Dashboard Section -->
+<section class="market-dashboard">
+  <div class="dashboard-container">
+    
+    <!-- Market Overview Widget -->
+    <div class="market-overview">
+      <div class="overview-header">
+        <h3>Today's Market Overview</h3>
+        <div class="overview-time" id="last-updated">Last updated: Loading...</div>
+      </div>
+      
+      <div class="overview-stats">
+        <div class="stat-card trending-up">
+          <div class="stat-icon">📈</div>
+          <div class="stat-content">
+            <div class="stat-number" id="trending-up-count">--</div>
+            <div class="stat-label">Prices Rising</div>
+          </div>
+        </div>
+        <div class="stat-card trending-down">
+          <div class="stat-icon">📉</div>
+          <div class="stat-content">
+            <div class="stat-number" id="trending-down-count">--</div>
+            <div class="stat-label">Prices Falling</div>
+          </div>
+        </div>
+        <div class="stat-card stable">
+          <div class="stat-icon">➡️</div>
+          <div class="stat-content">
+            <div class="stat-number" id="stable-count">--</div>
+            <div class="stat-label">Stable Markets</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="top-performers" id="top-performers">
+        <h4>🏆 Top Performers Today</h4>
+        <div class="performers-list" id="performers-list">
+          <div class="loading-performers">Loading top performers...</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Price Search Form -->
+    <div class="price-search-section">
+      <div class="search-header">
+        <h2>Find Market Prices</h2>
+        <p>Search for commodity prices across different states and mandis</p>
+      </div>
+      
+      <div class="search-form">
+        <div class="search-grid">
+          <div class="search-group">
+            <label class="market-label" for="commodity">
+              <span class="label-icon">🌾</span>
+              <span class="label-text">Commodity</span>
+            </label>
+            <select class="market-input" id="commodity">
+              <option value="">Select Commodity</option>
+              <option value="Wheat">🌾 Wheat</option>
+              <option value="Rice">🍚 Rice</option>
+              <option value="Cotton">🌸 Cotton</option>
+              <option value="Tur">🫘 Tur (Pigeon Pea)</option>
+              <option value="Soybean">🫛 Soybean</option>
+              <option value="Maize">🌽 Maize</option>
+              <option value="Sugarcane">🎋 Sugarcane</option>
+              <option value="Onion">🧅 Onion</option>
+            </select>
+          </div>
+          
+          <div class="search-group">
+            <label class="market-label" for="state">
+              <span class="label-icon">📍</span>
+              <span class="label-text">State</span>
+            </label>
+            <select class="market-input" id="state">
+              <option value="">Select State</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Haryana">Haryana</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="search-options">
+          <label class="market-label">
+            <span class="label-icon">📅</span>
+            <span class="label-text">Price Period</span>
+          </label>
+          <div class="period-selector">
+            <button type="button" class="period-btn active" data-period="today">Today</button>
+            <button type="button" class="period-btn" data-period="week">This Week</button>
+            <button type="button" class="period-btn" data-period="month">This Month</button>
+          </div>
+        </div>
+        
+        <div class="search-actions">
+          <button class="market-btn-primary" id="search-prices">
+            <span class="btn-icon">🔍</span>
+            <span class="btn-text">Search Market Prices</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="market-btn-secondary" id="compare-prices">
+            <span class="btn-icon">⚖️</span>
+            <span class="btn-text">Compare Markets</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Price Results Section -->
+<section class="price-results" id="price-results">
+  <div class="results-container">
+    <div class="results-header">
+      <h2>Market Prices & Analysis</h2>
+      <div class="results-filters">
+        <button class="filter-btn active" data-sort="price-high">Highest Price</button>
+        <button class="filter-btn" data-sort="price-low">Lowest Price</button>
+        <button class="filter-btn" data-sort="trend">Best Trend</button>
+        <button class="filter-btn" data-sort="distance">Nearest</button>
+      </div>
+    </div>
+    
+    <!-- Price Cards Grid -->
+    <div id="price-grid" class="price-grid"></div>
+    
+    <!-- Loading State -->
+    <div class="price-loading" id="price-loading" style="display: none;">
+      <div class="loading-price-animation">
+        <div class="price-spinner"></div>
+        <div class="loading-bars">
+          <div class="bar bar-1"></div>
+          <div class="bar bar-2"></div>
+          <div class="bar bar-3"></div>
+          <div class="bar bar-4"></div>
+          <div class="bar bar-5"></div>
+        </div>
+        <div class="loading-text">
+          <div class="loading-title">Fetching Market Data</div>
+          <div class="loading-subtitle">Analyzing prices across mandis...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Market Insights Section -->
+<section class="market-insights">
+  <div class="insights-container">
+    <div class="insights-header">
+      <h2>Smart Market Intelligence</h2>
+    </div>
+    
+    <div class="insights-grid">
+      <div class="insight-card">
+        <div class="insight-icon">💡</div>
+        <h3>Price Predictions</h3>
+        <p>AI-powered forecasting helps you time your sales for maximum profit potential</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🌐</div>
+        <h3>Market Networks</h3>
+        <p>Connect with buyers and traders across India's extensive mandi network</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">📊</div>
+        <h3>Trend Analysis</h3>
+        <p>Historical data and seasonal patterns guide your selling strategy decisions</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">⚡</div>
+        <h3>Real-time Alerts</h3>
+        <p>Get instant notifications when prices hit your target selling points</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced market page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const commoditySelect = document.getElementById("commodity");
+  const stateSelect = document.getElementById("state");
+  const priceGrid = document.getElementById("price-grid");
+  const priceLoading = document.getElementById("price-loading");
+  const priceResults = document.getElementById("price-results");
+  
+  let selectedPeriod = 'today';
+  let currentPriceData = [];
+  
+  // Sample market data structure
+  const sampleMarketData = {
+    "Wheat": {
+      "Maharashtra": [
+        { mandi: "Pune APMC", minPrice: 2850, maxPrice: 2950, avgPrice: 2900, trend: "up", volume: 1250, distance: 25 },
+        { mandi: "Mumbai APMC", minPrice: 2920, maxPrice: 3020, avgPrice: 2970, trend: "stable", volume: 2100, distance: 45 },
+        { mandi: "Nashik Market", minPrice: 2780, maxPrice: 2880, avgPrice: 2830, trend: "down", volume: 850, distance: 85 }
+      ],
+      "Gujarat": [
+        { mandi: "Ahmedabad APMC", minPrice: 2900, maxPrice: 3000, avgPrice: 2950, trend: "up", volume: 1800, distance: 120 },
+        { mandi: "Surat Market", minPrice: 2850, maxPrice: 2950, avgPrice: 2900, trend: "stable", volume: 1200, distance: 150 }
+      ]
+    },
+    "Rice": {
+      "Maharashtra": [
+        { mandi: "Pune APMC", minPrice: 3200, maxPrice: 3350, avgPrice: 3275, trend: "up", volume: 950, distance: 25 },
+        { mandi: "Nagpur Market", minPrice: 3150, maxPrice: 3250, avgPrice: 3200, trend: "stable", volume: 1400, distance: 180 }
+      ]
+    }
+  };
+  
+  // Update last updated time
+  document.getElementById('last-updated').textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+  
+  // Update market overview stats
+  setTimeout(() => {
+    document.getElementById('trending-up-count').textContent = '12';
+    document.getElementById('trending-down-count').textContent = '8';
+    document.getElementById('stable-count').textContent = '25';
+    
+    document.getElementById('performers-list').innerHTML = `
+      <div class="performer-item up">
+        <span class="performer-name">Cotton (Gujarat)</span>
+        <span class="performer-change">+8.5%</span>
+      </div>
+      <div class="performer-item up">
+        <span class="performer-name">Wheat (Punjab)</span>
+        <span class="performer-change">+5.2%</span>
+      </div>
+      <div class="performer-item down">
+        <span class="performer-name">Onion (Maharashtra)</span>
+        <span class="performer-change">-3.1%</span>
+      </div>
+    `;
+  }, 1500);
+  
+  // Period selector functionality
+  document.querySelectorAll('.period-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      selectedPeriod = this.dataset.period;
+    });
+  });
+  
+  // Filter functionality
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      sortPriceData(this.dataset.sort);
+    });
+  });
+  
+  function sortPriceData(sortType) {
+    if (currentPriceData.length === 0) return;
+    
+    let sortedData = [...currentPriceData];
+    
+    switch(sortType) {
+      case 'price-high':
+        sortedData.sort((a, b) => b.avgPrice - a.avgPrice);
+        break;
+      case 'price-low':
+        sortedData.sort((a, b) => a.avgPrice - b.avgPrice);
+        break;
+      case 'trend':
+        sortedData.sort((a, b) => {
+          const trendOrder = { 'up': 3, 'stable': 2, 'down': 1 };
+          return trendOrder[b.trend] - trendOrder[a.trend];
+        });
+        break;
+      case 'distance':
+        sortedData.sort((a, b) => a.distance - b.distance);
+        break;
+    }
+    
+    renderPriceCards(sortedData);
+  }
+  
+  // Main search functionality
+  document.getElementById("search-prices").addEventListener("click", async () => {
+    const commodity = commoditySelect.value;
+    const state = stateSelect.value;
+    
+    if (!commodity || !state) {
+      alert('Please select both commodity and state');
+      return;
+    }
+    
+    // Show loading state
+    priceLoading.style.display = 'block';
+    priceGrid.innerHTML = '';
+    priceResults.style.display = 'block';
+    
+    // Scroll to results
+    priceResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    try {
+      // For prototype - use sample data
+      const priceData = generatePriceData(commodity, state);
+      currentPriceData = priceData;
+      
+      priceLoading.style.display = 'none';
+      renderPriceCards(priceData);
+      
+      // Animate cards in
+      setTimeout(() => {
+        document.querySelectorAll('.price-card').forEach((card, index) => {
+          setTimeout(() => {
+            card.classList.add('animate-in');
+          }, index * 150);
+        });
+      }, 100);
+      
+    } catch (error) {
+      priceLoading.style.display = 'none';
+      priceGrid.innerHTML = "<div class='price-error'>Failed to load price data. Please try again.</div>";
+    }
+  });
+  
+  function generatePriceData(commodity, state) {
+    // Use sample data if available, otherwise generate
+    if (sampleMarketData[commodity] && sampleMarketData[commodity][state]) {
+      return sampleMarketData[commodity][state].map(item => ({
+        ...item,
+        commodity,
+        state,
+        date: new Date().toLocaleDateString(),
+        change: (Math.random() - 0.5) * 200, // Random price change
+        changePercent: ((Math.random() - 0.5) * 10).toFixed(1)
+      }));
+    }
+    
+    // Generate sample data
+    const mandis = [
+      `${state} APMC`, `${state} Central Market`, `${state} Agricultural Market`,
+      `Regional Market ${state}`, `${state} Wholesale Market`
+    ];
+    
+    return mandis.slice(0, 5).map((mandi, index) => {
+      const basePrice = 2500 + Math.floor(Math.random() * 1500);
+      const minPrice = basePrice - 100;
+      const maxPrice = basePrice + 150;
+      const changePercent = ((Math.random() - 0.5) * 15).toFixed(1);
+      
+      return {
+        mandi,
+        commodity,
+        state,
+        minPrice,
+        maxPrice,
+        avgPrice: Math.floor((minPrice + maxPrice) / 2),
+        trend: parseFloat(changePercent) > 2 ? 'up' : parseFloat(changePercent) < -2 ? 'down' : 'stable',
+        volume: 500 + Math.floor(Math.random() * 2000),
+        distance: 20 + Math.floor(Math.random() * 200),
+        date: new Date().toLocaleDateString(),
+        change: parseFloat(changePercent) * 30,
+        changePercent
+      };
+    });
+  }
+  
+  function renderPriceCards(priceData) {
+    if (priceData.length === 0) {
+      priceGrid.innerHTML = "<div class='no-data'>No price data available for selected commodity and state.</div>";
+      return;
+    }
+    
+    priceGrid.innerHTML = priceData.map((price, index) => renderPriceCard(price, index)).join("");
+  }
+  
+  function renderPriceCard(price, index) {
+    const trendIcon = price.trend === 'up' ? '📈' : price.trend === 'down' ? '📉' : '➡️';
+    const trendColor = price.trend === 'up' ? '#22c55e' : price.trend === 'down' ? '#ef4444' : '#6b7280';
+    const changeColor = parseFloat(price.changePercent) > 0 ? '#22c55e' : parseFloat(price.changePercent) < 0 ? '#ef4444' : '#6b7280';
+    
+    return `
+      <article class="price-card" data-trend="${price.trend}">
+        <div class="price-card-header">
+          <div class="mandi-info">
+            <h3 class="mandi-name">${price.mandi}</h3>
+            <div class="commodity-info">${price.commodity} • ${price.state}</div>
+          </div>
+          <div class="trend-indicator" style="color: ${trendColor}">
+            <span class="trend-icon">${trendIcon}</span>
+            <span class="trend-text">${price.trend}</span>
+          </div>
+        </div>
+        
+        <div class="price-main">
+          <div class="price-current">
+            <span class="price-value">₹${price.avgPrice}</span>
+            <span class="price-unit">/quintal</span>
+          </div>
+          <div class="price-change" style="color: ${changeColor}">
+            <span class="change-amount">${price.changePercent > 0 ? '+' : ''}₹${Math.abs(price.change || 0).toFixed(0)}</span>
+            <span class="change-percent">(${price.changePercent > 0 ? '+' : ''}${price.changePercent}%)</span>
+          </div>
+        </div>
+        
+        <div class="price-range">
+          <div class="range-item">
+            <span class="range-label">Min Price:</span>
+            <span class="range-value">₹${price.minPrice}</span>
+          </div>
+          <div class="range-item">
+            <span class="range-label">Max Price:</span>
+            <span class="range-value">₹${price.maxPrice}</span>
+          </div>
+        </div>
+        
+        <div class="market-details">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-icon">📦</span>
+              <div class="detail-content">
+                <span class="detail-value">${price.volume}</span>
+                <span class="detail-label">Volume (qtl)</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <div class="detail-content">
+                <span class="detail-value">${price.distance}</span>
+                <span class="detail-label">Distance (km)</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📅</span>
+              <div class="detail-content">
+                <span class="detail-value">${price.date}</span>
+                <span class="detail-label">Last Updated</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="price-analysis">
+          <h4>💡 Market Insight</h4>
+          <p class="analysis-text">${getMarketInsight(price)}</p>
+        </div>
+        
+        <div class="price-actions">
+          <button class="price-card-btn primary" onclick="contactBuyers('${price.mandi}')">
+            Find Buyers
+          </button>
+          <button class="price-card-btn secondary" onclick="setAlert('${price.mandi}', ${price.avgPrice})">
+            Set Price Alert
+          </button>
+        </div>
+      </article>
+    `;
+  }
+  
+  function getMarketInsight(price) {
+    const insights = [
+      `Strong demand with ${price.volume} quintals traded. Good time to sell.`,
+      `Stable market conditions. Prices expected to remain steady.`,
+      `High volume activity indicates active buyer interest.`,
+      `Price trend suggests favorable selling conditions.`,
+      `Market showing positive momentum for ${price.commodity}.`
+    ];
+    
+    if (price.trend === 'up') {
+      return `📈 Rising trend! ${insights[Math.floor(Math.random() * 2)]}`;
+    } else if (price.trend === 'down') {
+      return `📉 Declining prices. Consider waiting or exploring other markets.`;
+    } else {
+      return `➡️ ${insights[1]}`;
+    }
+  }
+  
+  // Compare prices functionality
+  document.getElementById('compare-prices').addEventListener('click', function() {
+    alert('Opening price comparison tool...');
+  });
+  
+  // Card action functions
+  window.contactBuyers = function(mandi) {
+    alert(`Connecting you with buyers at ${mandi}...`);
+  };
+  
+  window.setAlert = function(mandi, price) {
+    alert(`Price alert set for ${mandi} at ₹${price}/quintal`);
+  };
+});
+</script>
+{% endblock %}

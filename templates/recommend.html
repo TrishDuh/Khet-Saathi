@@ -1,0 +1,746 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Crop Recommendation — AI Analysis | KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Method selector styling */
+.method-selector {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.method-toggle {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 6px;
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.method-option {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.method-option.active {
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 2px 8px rgba(43, 122, 120, 0.3);
+}
+
+.method-description {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.method-content {
+  display: none;
+}
+
+.method-content.active {
+  display: block;
+}
+
+/* Location-based form styling */
+.location-form {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(43, 122, 120, 0.08);
+  border: 1px solid rgba(43, 122, 120, 0.1);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.location-field {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.location-field:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(43, 122, 120, 0.15);
+}
+
+.detect-location-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  margin-top: 12px;
+}
+
+.detect-location-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.location-info {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--brand);
+  margin-top: 20px;
+}
+
+/* Rest of your existing styles... */
+.hardware-card {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 40px 30px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.sensor-field {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.sensor-field:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(43, 122, 120, 0.15);
+}
+
+.sensor-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.recommendation-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  color: #1f2937 !important;
+}
+
+.recommendation-card * {
+  color: #1f2937 !important;
+}
+
+.recommendation-card h3 {
+  color: #111827 !important;
+  font-weight: 700;
+}
+
+.recommendation-card .metric-value {
+  color: #047857 !important;
+}
+
+.recommendation-card.best-choice {
+  border-color: var(--brand);
+  box-shadow: 0 8px 30px rgba(43, 122, 120, 0.15);
+}
+
+.best-badge {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: var(--brand);
+  color: white !important;
+  padding: 8px 16px;
+  border-bottom-left-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.confidence-score {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white !important;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .method-toggle {
+    flex-direction: column;
+  }
+  
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Method Selection -->
+  <div class="method-selector">
+    <h2 style="text-align: center; margin-bottom: 20px; color: #111827;">🤖 Choose Your AI Analysis Method</h2>
+    
+    <div class="method-toggle">
+      <div class="method-option active" data-method="hardware">
+        🔬 Hardware Analysis
+      </div>
+      <div class="method-option" data-method="location">
+        📍 Location-Based
+      </div>
+    </div>
+    
+    <div class="method-description" id="methodDescription">
+      Get precise recommendations using your KhetSaathi hardware device readings for maximum accuracy
+    </div>
+  </div>
+
+  <!-- Method 1: Hardware Analysis (Current) -->
+  <div class="method-content active" id="hardwareMethod">
+    <!-- Hardware Introduction -->
+    <div class="hardware-card">
+      <div style="font-size: 4rem; margin-bottom: 20px;">🛠️</div>
+      <h1 style="font-size: 2.5rem; margin-bottom: 16px; font-weight: 800; color: white;">
+        Hardware-Based Analysis
+      </h1>
+      <p style="font-size: 1.1rem; opacity: 0.95; max-width: 600px; margin: 0 auto; color: white;">
+        Enter the readings from your KhetSaathi hardware device to get AI-powered crop recommendations 
+        based on your soil's actual conditions.
+      </p>
+    </div>
+
+    <!-- Hardware Input Form -->
+    <div class="panel">
+      <h2 style="margin-bottom: 8px; color: #111827;">📊 Enter Hardware Readings</h2>
+      <p style="color: #6b7280; margin-bottom: 30px;">Input the values shown on your KhetSaathi device display</p>
+      
+      <form id="hardwareForm">
+        <div class="sensor-grid">
+          
+          <!-- Soil Fertility -->
+          <div class="sensor-field">
+            <span class="sensor-icon">🌱</span>
+            <div>
+              <label class="label" for="fertility" style="color: #111827; font-weight: 600;">Soil Fertility Index</label>
+              <input class="input" type="number" id="fertility" min="0" max="10" step="0.1" placeholder="7.5" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Range: 0-10 (Higher = More fertile)
+              </small>
+            </div>
+          </div>
+          
+          <!-- Soil Moisture -->
+          <div class="sensor-field">
+            <span class="sensor-icon">💧</span>
+            <div>
+              <label class="label" for="moisture" style="color: #111827; font-weight: 600;">Soil Moisture (%)</label>
+              <input class="input" type="number" id="moisture" min="0" max="100" step="1" placeholder="65" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Range: 0-100% (Water content in soil)
+              </small>
+            </div>
+          </div>
+          
+          <!-- Soil Temperature -->
+          <div class="sensor-field">
+            <span class="sensor-icon">🌡️</span>
+            <div>
+              <label class="label" for="temperature" style="color: #111827; font-weight: 600;">Soil Temperature (°C)</label>
+              <input class="input" type="number" id="temperature" min="0" max="50" step="0.1" placeholder="28.5" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Measured at 5cm depth
+              </small>
+            </div>
+          </div>
+          
+          <!-- Soil pH -->
+          <div class="sensor-field">
+            <span class="sensor-icon">⚗️</span>
+            <div>
+              <label class="label" for="ph" style="color: #111827; font-weight: 600;">Soil pH Level</label>
+              <input class="input" type="number" id="ph" min="0" max="14" step="0.1" placeholder="6.8" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                7.0 = Neutral, <7 = Acidic, >7 = Alkaline
+              </small>
+            </div>
+          </div>
+          
+          <!-- Sunlight Intensity -->
+          <div class="sensor-field">
+            <span class="sensor-icon">☀️</span>
+            <div>
+              <label class="label" for="sunlight" style="color: #111827; font-weight: 600;">Sunlight Intensity (Lux)</label>
+              <input class="input" type="number" id="sunlight" min="0" max="2000" step="10" placeholder="850" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Light available for plant growth
+              </small>
+            </div>
+          </div>
+          
+          <!-- Ambient Humidity -->
+          <div class="sensor-field">
+            <span class="sensor-icon">🌫️</span>
+            <div>
+              <label class="label" for="humidity" style="color: #111827; font-weight: 600;">Ambient Humidity (%)</label>
+              <input class="input" type="number" id="humidity" min="0" max="100" step="1" placeholder="72" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Moisture in surrounding air
+              </small>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <button type="submit" class="btn-primary" style="padding: 18px 36px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
+            <span>🤖</span>
+            <span>Analyze Hardware Data</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Method 2: Location-Based Analysis (New) -->
+  <div class="method-content" id="locationMethod">
+    <!-- Location Hero -->
+    <div class="hardware-card" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a855f7 100%);">
+      <div style="font-size: 4rem; margin-bottom: 20px;">📍</div>
+      <h1 style="font-size: 2.5rem; margin-bottom: 16px; font-weight: 800; color: white;">
+        Location-Based Analysis
+      </h1>
+      <p style="font-size: 1.1rem; opacity: 0.95; max-width: 600px; margin: 0 auto; color: white;">
+        Get crop recommendations based on your geographical location, local climate patterns, 
+        and regional agricultural data using advanced AI models.
+      </p>
+    </div>
+
+    <!-- Location Input Form -->
+    <div class="location-form">
+      <h2 style="margin-bottom: 8px; color: #111827;">📍 Location Details</h2>
+      <p style="color: #6b7280; margin-bottom: 30px;">Enter your location or let us detect it automatically</p>
+      
+      <form id="locationForm">
+        <div class="location-grid">
+          
+          <!-- Auto-detect Location -->
+          <div class="location-field">
+            <span class="sensor-icon">🎯</span>
+            <div>
+              <h3 style="color: #111827; margin-bottom: 12px;">Auto-Detect Location</h3>
+              <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 12px;">
+                Let us automatically detect your current location for instant recommendations
+              </p>
+              <button type="button" class="detect-location-btn" onclick="detectLocation()">
+                <span>📡</span>
+                <span>Detect My Location</span>
+              </button>
+              <div id="detectedLocation" style="margin-top: 12px; color: #059669; font-size: 0.9rem; display: none;">
+                <strong>📍 Detected:</strong> <span id="locationText"></span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Manual Location Entry -->
+          <div class="location-field">
+            <span class="sensor-icon">✍️</span>
+            <div>
+              <label class="label" for="manualLocation" style="color: #111827; font-weight: 600;">Manual Entry</label>
+              <input class="input" type="text" id="manualLocation" placeholder="Village, District, State" />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Enter your farm location manually
+              </small>
+            </div>
+          </div>
+          
+          <!-- State Selection -->
+          <div class="location-field">
+            <span class="sensor-icon">🏛️</span>
+            <div>
+              <label class="label" for="stateSelect" style="color: #111827; font-weight: 600;">State</label>
+              <select class="input" id="stateSelect" required>
+                <option value="">Select State</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Other">Other States</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Farm Size -->
+          <div class="location-field">
+            <span class="sensor-icon">📏</span>
+            <div>
+              <label class="label" for="farmSize" style="color: #111827; font-weight: 600;">Farm Size (Acres)</label>
+              <input class="input" type="number" id="farmSize" min="0.1" step="0.1" placeholder="5.0" required />
+              <small style="color: #6b7280; font-size: 0.85rem; display: block; margin-top: 8px;">
+                Total cultivable area
+              </small>
+            </div>
+          </div>
+          
+          <!-- Farming Type -->
+          <div class="location-field">
+            <span class="sensor-icon">🌾</span>
+            <div>
+              <label class="label" for="farmingType" style="color: #111827; font-weight: 600;">Farming Type</label>
+              <select class="input" id="farmingType" required>
+                <option value="">Select Type</option>
+                <option value="traditional">Traditional Farming</option>
+                <option value="organic">Organic Farming</option>
+                <option value="modern">Modern/Precision Farming</option>
+                <option value="mixed">Mixed Farming</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Season Preference -->
+          <div class="location-field">
+            <span class="sensor-icon">🗓️</span>
+            <div>
+              <label class="label" for="seasonPref" style="color: #111827; font-weight: 600;">Preferred Season</label>
+              <select class="input" id="seasonPref" required>
+                <option value="">Select Season</option>
+                <option value="kharif">Kharif (Monsoon)</option>
+                <option value="rabi">Rabi (Winter)</option>
+                <option value="zaid">Zaid (Summer)</option>
+                <option value="year-round">Year-round Crops</option>
+              </select>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Location Info -->
+        <div class="location-info">
+          <h3 style="color: #111827; margin-bottom: 12px;">🌍 How Location-Based Analysis Works</h3>
+          <ul style="color: #374151; line-height: 1.6; margin: 0; padding-left: 20px;">
+            <li>Analyzes local climate patterns and rainfall data</li>
+            <li>Considers regional soil characteristics and topography</li>
+            <li>Uses historical crop performance data from your area</li>
+            <li>Incorporates local market prices and demand trends</li>
+            <li>Accounts for traditional crops grown in your region</li>
+          </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <button type="submit" class="btn-primary" style="padding: 18px 36px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
+            <span>🗺️</span>
+            <span>Get Location-Based Recommendations</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Results Section (Same for both methods) -->
+  <div id="resultsSection" style="display: none;">
+    
+    <!-- Loading Animation -->
+    <div id="analysisLoading" style="text-align: center; padding: 60px 20px; display: none;">
+      <div style="font-size: 4rem; margin-bottom: 24px; animation: pulse 2s infinite;">🧠</div>
+      <h3 style="margin-bottom: 12px; color: #111827;">AI Analyzing Your Data...</h3>
+      <p id="loadingStep" style="color: #6b7280; margin-bottom: 24px;">Processing information</p>
+      <div style="width: 300px; height: 6px; background: var(--border); border-radius: 3px; margin: 0 auto; overflow: hidden;">
+        <div id="progressBar" style="width: 0%; height: 100%; background: var(--brand); border-radius: 3px; transition: width 0.8s ease;"></div>
+      </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <div class="panel" id="recommendationsPanel">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <h2 style="margin-bottom: 8px; color: #111827;">🎯 AI Crop Recommendations</h2>
+        <p style="color: #6b7280;" id="analysisSubtitle">Based on your data analysis</p>
+      </div>
+      
+      <div id="recommendationResults">
+        <!-- Results will be populated here -->
+      </div>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('🤖 Dual AI Recommendation System Loaded');
+  
+  // Method descriptions
+  const methodDescriptions = {
+    hardware: 'Get precise recommendations using your KhetSaathi hardware device readings for maximum accuracy',
+    location: 'Get recommendations based on your location, climate data, and regional agricultural patterns'
+  };
+  
+  // Method toggle functionality
+  const methodOptions = document.querySelectorAll('.method-option');
+  const methodContents = document.querySelectorAll('.method-content');
+  const methodDescription = document.getElementById('methodDescription');
+  
+  methodOptions.forEach(option => {
+    option.addEventListener('click', function() {
+      const method = this.dataset.method;
+      
+      // Update active states
+      methodOptions.forEach(opt => opt.classList.remove('active'));
+      methodContents.forEach(content => content.classList.remove('active'));
+      
+      this.classList.add('active');
+      document.getElementById(method + 'Method').classList.add('active');
+      
+      // Update description
+      methodDescription.textContent = methodDescriptions[method];
+    });
+  });
+  
+  // Location detection
+  window.detectLocation = function() {
+    const detectBtn = document.querySelector('.detect-location-btn');
+    const detectedDiv = document.getElementById('detectedLocation');
+    const locationText = document.getElementById('locationText');
+    
+    detectBtn.innerHTML = '<span>⏳</span><span>Detecting...</span>';
+    detectBtn.disabled = true;
+    
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          // Simulate reverse geocoding (in real app, you'd use Google Maps API)
+          const mockLocations = [
+            'Ludhiana, Punjab',
+            'Gurgaon, Haryana', 
+            'Pune, Maharashtra',
+            'Bangalore, Karnataka',
+            'Ahmedabad, Gujarat'
+          ];
+          
+          const randomLocation = mockLocations[Math.floor(Math.random() * mockLocations.length)];
+          
+          setTimeout(() => {
+            locationText.textContent = randomLocation;
+            detectedDiv.style.display = 'block';
+            detectBtn.innerHTML = '<span>✅</span><span>Location Detected</span>';
+            detectBtn.style.background = '#22c55e';
+            
+            // Auto-fill manual location field
+            document.getElementById('manualLocation').value = randomLocation;
+          }, 2000);
+        },
+        function(error) {
+          detectBtn.innerHTML = '<span>❌</span><span>Detection Failed</span>';
+          detectBtn.style.background = '#ef4444';
+          alert('Location detection failed. Please enter manually.');
+          setTimeout(() => {
+            detectBtn.innerHTML = '<span>📡</span><span>Detect My Location</span>';
+            detectBtn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+            detectBtn.disabled = false;
+          }, 2000);
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+      detectBtn.disabled = false;
+    }
+  };
+  
+  // Crop databases for both methods
+  const hardwareCrops = [
+    { name: 'Basmati Rice', compatibility: 95, yield: '35-40 q/acre', profit: '₹1,20,000', season: 'Kharif' },
+    { name: 'Cotton (BT)', compatibility: 88, yield: '25-30 q/acre', profit: '₹1,50,000', season: 'Kharif' },
+    { name: 'Wheat (HD-3086)', compatibility: 82, yield: '28-32 q/acre', profit: '₹95,000', season: 'Rabi' },
+    { name: 'Soybean', compatibility: 78, yield: '20-25 q/acre', profit: '₹85,000', season: 'Kharif' }
+  ];
+  
+  const locationCrops = {
+    'Punjab': [
+      { name: 'Basmati Rice', compatibility: 94, yield: '38-42 q/acre', profit: '₹1,25,000', season: 'Kharif', reason: 'Perfect climate & traditional expertise' },
+      { name: 'Wheat', compatibility: 92, yield: '35-40 q/acre', profit: '₹1,05,000', season: 'Rabi', reason: 'Punjab is wheat capital of India' },
+      { name: 'Sugarcane', compatibility: 85, yield: '700-800 q/acre', profit: '₹2,10,000', season: 'Year-round', reason: 'Good irrigation facilities' }
+    ],
+    'Haryana': [
+      { name: 'Rice', compatibility: 90, yield: '32-38 q/acre', profit: '₹1,15,000', season: 'Kharif', reason: 'Excellent irrigation & climate' },
+      { name: 'Wheat', compatibility: 94, yield: '36-42 q/acre', profit: '₹1,08,000', season: 'Rabi', reason: 'Major wheat producing state' },
+      { name: 'Mustard', compatibility: 83, yield: '18-22 q/acre', profit: '₹82,000', season: 'Rabi', reason: 'Traditional oilseed crop' }
+    ],
+    'Maharashtra': [
+      { name: 'Cotton', compatibility: 96, yield: '28-35 q/acre', profit: '₹1,65,000', season: 'Kharif', reason: 'Cotton belt region' },
+      { name: 'Sugarcane', compatibility: 91, yield: '800-900 q/acre', profit: '₹2,40,000', season: 'Year-round', reason: 'Major sugar producing state' },
+      { name: 'Soybean', compatibility: 87, yield: '22-28 q/acre', profit: '₹92,000', season: 'Kharif', reason: 'Leading soybean producer' }
+    ]
+  };
+  
+  // Form handlers
+  document.getElementById('hardwareForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    await processAnalysis('hardware', hardwareCrops);
+  });
+  
+  document.getElementById('locationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const state = document.getElementById('stateSelect').value;
+    const crops = locationCrops[state] || locationCrops['Punjab']; // Fallback
+    await processAnalysis('location', crops);
+  });
+  
+  async function processAnalysis(method, crops) {
+    // Show results
+    document.getElementById('resultsSection').style.display = 'block';
+    document.getElementById('analysisLoading').style.display = 'block';
+    document.getElementById('recommendationsPanel').style.display = 'none';
+    
+    // Update subtitle based on method
+    const subtitle = method === 'hardware' ? 
+      'Based on your hardware sensor readings' : 
+      'Based on your location and regional data';
+    document.getElementById('analysisSubtitle').textContent = subtitle;
+    
+    // Scroll to results
+    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+    
+    // Loading simulation
+    const steps = method === 'hardware' ? [
+      'Analyzing sensor readings...',
+      'Processing soil conditions...',
+      'Matching crop requirements...',
+      'Calculating compatibility...'
+    ] : [
+      'Analyzing location data...',
+      'Checking climate patterns...',
+      'Reviewing regional crops...',
+      'Calculating recommendations...'
+    ];
+    
+    const loadingStep = document.getElementById('loadingStep');
+    const progressBar = document.getElementById('progressBar');
+    
+    for (let i = 0; i < steps.length; i++) {
+      loadingStep.textContent = steps[i];
+      progressBar.style.width = ((i + 1) / steps.length * 100) + '%';
+      await new Promise(resolve => setTimeout(resolve, 800));
+    }
+    
+    // Hide loading and show results
+    document.getElementById('analysisLoading').style.display = 'none';
+    document.getElementById('recommendationsPanel').style.display = 'block';
+    
+    // Render results
+    renderRecommendations(crops);
+  }
+  
+  function renderRecommendations(crops) {
+    const container = document.getElementById('recommendationResults');
+    
+    container.innerHTML = `
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px;">
+        ${crops.map((crop, index) => `
+          <div class="recommendation-card ${index === 0 ? 'best-choice' : ''}">
+            
+            ${index === 0 ? '<div class="best-badge">🏆 Best Match</div>' : ''}
+            
+            <div class="confidence-score">
+              ${crop.compatibility}% AI Match
+            </div>
+            
+            <h3 style="font-size: 1.4rem; font-weight: 700; color: #111827 !important; margin-bottom: 16px;">
+              ${crop.name}
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
+              <div style="background: #f8fafc; padding: 16px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 1.2rem; font-weight: 700; color: #047857 !important; margin-bottom: 4px;">${crop.yield}</div>
+                <div style="font-size: 0.8rem; color: #6b7280 !important;">Expected Yield</div>
+              </div>
+              <div style="background: #f8fafc; padding: 16px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 1.2rem; font-weight: 700; color: #047857 !important; margin-bottom: 4px;">${crop.profit}</div>
+                <div style="font-size: 0.8rem; color: #6b7280 !important;">Profit/Acre</div>
+              </div>
+            </div>
+            
+            <div style="background: rgba(43, 122, 120, 0.05); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+              <div style="font-size: 0.9rem; font-weight: 600; color: #111827 !important; margin-bottom: 8px;">
+                🎯 Why This Crop:
+              </div>
+              <div style="font-size: 0.85rem; color: #374151 !important; line-height: 1.4;">
+                ${crop.reason || 'Optimal conditions detected for high yield and profitability'}
+              </div>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+              <div style="font-size: 0.85rem; font-weight: 600; color: #111827 !important; margin-bottom: 6px;">Season: ${crop.season}</div>
+            </div>
+            
+            <div style="display: flex; gap: 8px;">
+              <button onclick="showDetails('${crop.name}')" 
+                      style="flex: 1; padding: 12px; background: var(--brand); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                📋 Details
+              </button>
+              <button onclick="saveCrop('${crop.name}')"
+                      style="flex: 1; padding: 12px; background: transparent; color: var(--brand); border: 2px solid var(--brand); border-radius: 8px; font-weight: 600; cursor: pointer;">
+                💾 Save
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  
+  // Interactive functions
+  window.showDetails = function(cropName) {
+    alert(`📋 Detailed guide for ${cropName}\n\nIncludes:\n• Cultivation techniques\n• Best practices\n• Timeline & schedule\n• Market insights\n\n🚀 Full guide coming soon!`);
+  };
+  
+  window.saveCrop = function(cropName) {
+    alert(`💾 ${cropName} recommendation saved!\n\n✅ Added to your dashboard for future reference.`);
+  };
+  
+  console.log('✅ Dual Analysis System Ready!');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+
+{% block title %}Mausam Mitra — Smart Weather Intelligence | KhetSaathi{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Page-specific weather enhancements */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Weather Hero Section -->
+<section class="weather-hero">
+  <div class="weather-hero-bg">
+    <div class="weather-gradient"></div>
+    <div class="weather-animation">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="rain-drops"></div>
+    </div>
+  </div>
+  
+  <div class="weather-hero-container">
+    <div class="weather-hero-content">
+      <div class="page-breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span>→</span>
+        <span>Weather Intelligence</span>
+      </div>
+      
+      <h1 class="weather-title">
+        <span class="weather-title-main">Mausam Mitra</span>
+        <span class="weather-title-sub">Smart Weather Intelligence</span>
+      </h1>
+      
+      <p class="weather-description">
+        Get precision weather forecasts with AI-powered agricultural advisories, 
+        irrigation scheduling, and climate-aware farming recommendations.
+      </p>
+      
+      <div class="weather-features">
+        <div class="weather-feature">
+          <span class="feature-icon">🌤️</span>
+          <div class="feature-text">
+            <div class="feature-title">10-Day Forecast</div>
+            <div class="feature-desc">Extended predictions</div>
+          </div>
+        </div>
+        <div class="weather-feature">
+          <span class="feature-icon">💧</span>
+          <div class="feature-text">
+            <div class="feature-title">Smart Irrigation</div>
+            <div class="feature-desc">Water-saving alerts</div>
+          </div>
+        </div>
+        <div class="weather-feature">
+          <span class="feature-icon">🌾</span>
+          <div class="feature-text">
+            <div class="feature-title">Crop Advisories</div>
+            <div class="feature-desc">Actionable insights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weather Dashboard Section -->
+<section class="weather-dashboard">
+  <div class="dashboard-container">
+    
+    <!-- Current Weather Widget -->
+    <div class="current-weather" id="current-weather">
+      <div class="current-weather-bg"></div>
+      <div class="current-weather-content">
+        <div class="current-location">
+          <span class="location-icon">📍</span>
+          <span id="current-location-text">Select Location</span>
+        </div>
+        <div class="current-temp" id="current-temp">--°</div>
+        <div class="current-condition" id="current-condition">Loading...</div>
+        <div class="current-details">
+          <div class="detail-item">
+            <span class="detail-icon">💨</span>
+            <span class="detail-text" id="wind-speed">-- km/h</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">💧</span>
+            <span class="detail-text" id="humidity">--%</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">👁️</span>
+            <span class="detail-text" id="visibility">-- km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Weather Input Form -->
+    <div class="weather-form-section">
+      <div class="weather-form-header">
+        <h2>Get Weather Forecast</h2>
+        <p>Enter your location for detailed agricultural weather insights</p>
+      </div>
+      
+      <div class="weather-form">
+        <div class="location-input-group">
+          <label class="weather-label" for="city">
+            <span class="label-icon">🌍</span>
+            <span class="label-text">Location</span>
+          </label>
+          <div class="input-with-suggestions">
+            <input class="weather-input" id="city" placeholder="Enter city name (e.g., Pune, Mumbai)" autocomplete="off" />
+            <div class="location-suggestions" id="location-suggestions"></div>
+          </div>
+        </div>
+        
+        <div class="forecast-options">
+          <label class="weather-label">
+            <span class="label-icon">📅</span>
+            <span class="label-text">Forecast Period</span>
+          </label>
+          <div class="days-selector">
+            <button type="button" class="day-btn" data-days="3">3 Days</button>
+            <button type="button" class="day-btn active" data-days="7">7 Days</button>
+            <button type="button" class="day-btn" data-days="10">10 Days</button>
+          </div>
+        </div>
+        
+        <div class="weather-actions">
+          <button class="weather-btn-primary" id="load-forecast">
+            <span class="btn-icon">🔄</span>
+            <span class="btn-text">Get Weather Forecast</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="weather-btn-secondary" id="use-location">
+            <span class="btn-icon">📍</span>
+            <span class="btn-text">Use My Location</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weather Results Section -->
+<section class="weather-results" id="weather-results">
+  <div class="results-container">
+    <div class="results-header">
+      <h2>Weather Forecast & Agricultural Insights</h2>
+      <p>Detailed weather predictions with farming recommendations</p>
+    </div>
+    
+    <!-- Weather Cards Grid -->
+    <div id="weather-grid" class="weather-grid"></div>
+    
+    <!-- Loading State -->
+    <div class="weather-loading" id="weather-loading" style="display: none;">
+      <div class="loading-weather-animation">
+        <div class="weather-spinner"></div>
+        <div class="loading-text">
+          <div class="loading-title">Analyzing Weather Data</div>
+          <div class="loading-subtitle">Generating agricultural insights...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weather Insights Section -->
+<section class="weather-insights">
+  <div class="insights-container">
+    <div class="insights-header">
+      <h2>Smart Farming with Weather Intelligence</h2>
+    </div>
+    
+    <div class="insights-grid">
+      <div class="insight-card">
+        <div class="insight-icon">🌱</div>
+        <h3>Planting Schedule</h3>
+        <p>Optimal timing for sowing based on weather patterns and soil moisture predictions</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">💧</div>
+        <h3>Irrigation Planning</h3>
+        <p>Water-smart scheduling to reduce waste and maximize crop health during dry spells</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🛡️</div>
+        <h3>Crop Protection</h3>
+        <p>Early warnings for pest and disease risks based on humidity and temperature trends</p>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">⚡</div>
+        <h3>Energy Optimization</h3>
+        <p>Renewable energy planning with solar and wind forecasting for farm operations</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced weather page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const cityInput = document.getElementById("city");
+  const weatherGrid = document.getElementById("weather-grid");
+  const weatherLoading = document.getElementById("weather-loading");
+  const weatherResults = document.getElementById("weather-results");
+  const currentWeather = document.getElementById("current-weather");
+  
+  let selectedDays = 7;
+  
+  // Popular cities for suggestions
+  const popularCities = [
+     'Jharkhand','Mumbai', 'Delhi', 'Pune', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad',
+    'Ahmedabad', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur', 'Visakhapatnam',
+    'Indore', 'Thane', 'Bhopal', 'Patna', 'Vadodara', 'Ghaziabad', 'Ludhiana'
+  ];
+  
+  // Days selector functionality
+  document.querySelectorAll('.day-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      selectedDays = parseInt(this.dataset.days);
+    });
+  });
+  
+  // Location suggestions
+  cityInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    const suggestions = document.getElementById('location-suggestions');
+    
+    if (query.length > 1) {
+      const filtered = popularCities.filter(city => 
+        city.toLowerCase().includes(query)
+      ).slice(0, 5);
+      
+      if (filtered.length > 0) {
+        suggestions.innerHTML = filtered.map(city => 
+          `<div class="suggestion-item" onclick="selectCity('${city}')">${city}</div>`
+        ).join('');
+        suggestions.style.display = 'block';
+      } else {
+        suggestions.style.display = 'none';
+      }
+    } else {
+      suggestions.style.display = 'none';
+    }
+  });
+  
+  // Hide suggestions when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.input-with-suggestions')) {
+      document.getElementById('location-suggestions').style.display = 'none';
+    }
+  });
+  
+  window.selectCity = function(city) {
+    cityInput.value = city;
+    document.getElementById('location-suggestions').style.display = 'none';
+    updateCurrentWeather(city);
+  };
+  
+  // Use current location
+  document.getElementById('use-location').addEventListener('click', function() {
+    if (navigator.geolocation) {
+      this.innerHTML = '<span class="btn-icon">📍</span><span class="btn-text">Getting Location...</span>';
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          // In real implementation, reverse geocode to get city name
+          cityInput.value = `Location (${lat.toFixed(2)}, ${lon.toFixed(2)})`;
+          this.innerHTML = '<span class="btn-icon">📍</span><span class="btn-text">Location Found</span>';
+          setTimeout(() => {
+            this.innerHTML = '<span class="btn-icon">📍</span><span class="btn-text">Use My Location</span>';
+          }, 2000);
+        },
+        error => {
+          alert('Unable to get location. Please enter city name manually.');
+          this.innerHTML = '<span class="btn-icon">📍</span><span class="btn-text">Use My Location</span>';
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+    }
+  });
+  
+  // Main forecast loading
+  document.getElementById("load-forecast").addEventListener("click", async () => {
+    const city = cityInput.value.trim();
+    if (!city) {
+      alert('Please enter a city name');
+      cityInput.focus();
+      return;
+    }
+    
+    // Show loading state
+    weatherLoading.style.display = 'block';
+    weatherGrid.innerHTML = '';
+    weatherResults.style.display = 'block';
+    
+    // Scroll to results
+    weatherResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Simulate API delay for better UX
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    try {
+      // For prototype - load sample data
+      const data = await KS.getJSON("../data/weather-sample.json");
+      const forecastData = generateEnhancedForecast(data, city, selectedDays);
+      
+      weatherLoading.style.display = 'none';
+      weatherGrid.innerHTML = forecastData.map((day, index) => 
+        renderWeatherCard(day, index)
+      ).join("");
+      
+      // Animate cards in
+      setTimeout(() => {
+        document.querySelectorAll('.weather-card').forEach((card, index) => {
+          setTimeout(() => {
+            card.classList.add('animate-in');
+          }, index * 100);
+        });
+      }, 100);
+      
+      updateCurrentWeather(city);
+      
+    } catch (error) {
+      weatherLoading.style.display = 'none';
+      weatherGrid.innerHTML = "<div class='weather-error'>Failed to load weather data. Please try again.</div>";
+    }
+  });
+  
+  function updateCurrentWeather(city) {
+    document.getElementById('current-location-text').textContent = city;
+    document.getElementById('current-temp').textContent = '28°';
+    document.getElementById('current-condition').textContent = 'Partly Cloudy';
+    document.getElementById('wind-speed').textContent = '12 km/h';
+    document.getElementById('humidity').textContent = '65%';
+    document.getElementById('visibility').textContent = '10 km';
+  }
+  
+  function generateEnhancedForecast(data, city, days) {
+    const conditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Heavy Rain', 'Thunderstorm'];
+    const advisories = [
+      'Perfect day for field work',
+      'Good for irrigation',
+      'Avoid spraying pesticides',
+      'Harvest if ready',
+      'Indoor farm activities only',
+      'Secure equipment and livestock'
+    ];
+    
+    return Array.from({length: days}, (_, i) => {
+      const date = new Date();
+      date.setDate(date.getDate() + i);
+      
+      const temp_min = 18 + Math.floor(Math.random() * 8);
+      const temp_max = temp_min + 8 + Math.floor(Math.random() * 8);
+      const condition = conditions[Math.floor(Math.random() * conditions.length)];
+      const rain = Math.floor(Math.random() * 25);
+      const humidity = 45 + Math.floor(Math.random() * 40);
+      const windSpeed = 5 + Math.floor(Math.random() * 20);
+      
+      return {
+        date: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+        fullDate: date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+        temp_min,
+        temp_max,
+        condition,
+        rain,
+        humidity,
+        windSpeed,
+        uvIndex: Math.floor(Math.random() * 11),
+        advisory: advisories[Math.floor(Math.random() * advisories.length)],
+        irrigation: rain < 5 ? 'Recommended' : rain > 15 ? 'Not Needed' : 'Monitor',
+        fieldWork: condition.includes('Rain') ? 'Indoor Only' : 'Suitable',
+        cropRisk: humidity > 80 || condition.includes('Rain') ? 'Disease Alert' : 'Low Risk'
+      };
+    });
+  }
+  
+  function renderWeatherCard(day, index) {
+    const tempColor = day.temp_max > 35 ? '#ef4444' : day.temp_max > 28 ? '#f59e0b' : '#22c55e';
+    const conditionIcon = getWeatherIcon(day.condition);
+    const irrigationColor = day.irrigation === 'Recommended' ? '#3b82f6' : 
+                           day.irrigation === 'Not Needed' ? '#22c55e' : '#f59e0b';
+    
+    return `
+      <article class="weather-card" data-day="${index}">
+        <div class="weather-card-header">
+          <div class="weather-date">
+            <div class="date-primary">${day.date}</div>
+            <div class="date-secondary">${day.fullDate}</div>
+          </div>
+          <div class="weather-icon">${conditionIcon}</div>
+        </div>
+        
+        <div class="weather-main">
+          <div class="temperature-range">
+            <span class="temp-max" style="color: ${tempColor}">${day.temp_max}°</span>
+            <span class="temp-separator">/</span>
+            <span class="temp-min">${day.temp_min}°</span>
+          </div>
+          <div class="weather-condition">${day.condition}</div>
+        </div>
+        
+        <div class="weather-details">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-icon">🌧️</span>
+              <span class="detail-value">${day.rain}mm</span>
+              <span class="detail-label">Rain</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💨</span>
+              <span class="detail-value">${day.windSpeed}km/h</span>
+              <span class="detail-label">Wind</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💧</span>
+              <span class="detail-value">${day.humidity}%</span>
+              <span class="detail-label">Humidity</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">☀️</span>
+              <span class="detail-value">${day.uvIndex}</span>
+              <span class="detail-label">UV Index</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="agriculture-insights">
+          <h4>🌾 Farm Advisory</h4>
+          <div class="advisory-item">
+            <span class="advisory-label">General:</span>
+            <span class="advisory-value">${day.advisory}</span>
+          </div>
+          <div class="advisory-item">
+            <span class="advisory-label">Irrigation:</span>
+            <span class="advisory-value" style="color: ${irrigationColor}">${day.irrigation}</span>
+          </div>
+          <div class="advisory-item">
+            <span class="advisory-label">Field Work:</span>
+            <span class="advisory-value">${day.fieldWork}</span>
+          </div>
+          <div class="advisory-item">
+            <span class="advisory-label">Crop Health:</span>
+            <span class="advisory-value">${day.cropRisk}</span>
+          </div>
+        </div>
+        
+        <div class="weather-actions">
+          <button class="weather-card-btn" onclick="viewHourlyForecast(${index})">
+            Hourly Details
+          </button>
+        </div>
+      </article>
+    `;
+  }
+  
+  function getWeatherIcon(condition) {
+    const icons = {
+      'Sunny': '☀️',
+      'Partly Cloudy': '⛅',
+      'Cloudy': '☁️',
+      'Light Rain': '🌦️',
+      'Heavy Rain': '🌧️',
+      'Thunderstorm': '⛈️'
+    };
+    return icons[condition] || '🌤️';
+  }
+  
+  window.viewHourlyForecast = function(dayIndex) {
+    alert(`Opening hourly forecast for day ${dayIndex + 1}...`);
+  };
+});
+</script>
+{% endblock %}
